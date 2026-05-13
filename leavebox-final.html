@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeaveBox — Wander Leaf, Wonder Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Bebas+Neue&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FCF6EC;--surface:#F1E9DD;--elevated:#EFE9DF;
+  --ink:#2E2521;--ink-60:rgba(46,37,33,.6);--ink-40:rgba(46,37,33,.4);
+  --ink-20:rgba(46,37,33,.2);--ink-10:rgba(46,37,33,.1);--ink-06:rgba(46,37,33,.06);
+  --blue:#0E7FA8;--blue-d:#085E80;--blue-l:#4EC1E2;--blue-glow:rgba(14,127,168,.35);
+  --green:#4a7c4a;--teal:#2a8c7a;
+  --night:#0B1D2C;--night-ink:#FCF6EC;--night-ink-80:rgba(252,246,236,.8);
+  --night-ink-60:rgba(252,246,236,.6);--night-ink-45:rgba(252,246,236,.45);
+  --night-ink-30:rgba(252,246,236,.3);--night-ink-15:rgba(252,246,236,.15);
+  --night-border:rgba(78,193,226,.12);
+  --sans:'DM Sans',system-ui,sans-serif;--display:'Bebas Neue','Arial Narrow',sans-serif;--cn:'Noto Serif SC',serif;--mono:'Azeret Mono',monospace;
+  --ease:cubic-bezier(.77,0,.18,1);--ease-out:cubic-bezier(.19,1,.22,1);--ease-cubic:cubic-bezier(.215,.61,.355,1);
+  --nav-h:7.6rem;--gutter:1.8rem;
+  --leaf:url('./6be7be48264528fa96cb05e2f26a2302.jpg');
+}
+html{font-size:10px;scroll-behavior:smooth}
+@media(min-width:1440px){html{font-size:.6944vw}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.2rem;font-weight:400;line-height:1.3;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media(min-width:1280px){body{font-size:1.4rem;line-height:1.4}}
+::selection{background:var(--blue);color:#fff}
+h1,h2,h3,h4{font-weight:500;line-height:1;margin-bottom:2rem}
+h2{font-size:5.6rem;letter-spacing:-.02em}
+@media(min-width:768px){h2{font-size:7rem}}
+@media(min-width:1280px){h2{font-size:12rem;letter-spacing:-.06em}}
+.container{max-width:120rem;margin:0 auto;padding:0 var(--gutter)}
+@media(min-width:1280px){.container{padding:0 3rem}}
+
+/* ── CURSOR ── */
+.cursor{position:fixed;left:0;top:0;z-index:99;pointer-events:none;background:var(--elevated);border-radius:1rem;padding:.5rem 1rem;font-size:1.2rem;color:var(--ink);max-width:18rem;opacity:0;clip-path:inset(0 100% 0 0 round 1rem);transition:opacity .15s var(--ease),clip-path .15s var(--ease)}
+.cursor::before{content:'';position:absolute;inset:0;border-radius:1rem;background:var(--ink);opacity:.06}
+.cursor.active{opacity:1;clip-path:inset(0 round 1rem);transition:opacity .2s var(--ease),clip-path .3s cubic-bezier(1,0,.25,.995)}
+
+/* ── HEADER ── */
+.header{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .7s var(--ease)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0 var(--gutter);height:var(--nav-h)}
+@media(min-width:1280px){.header-inner{padding:0 3rem}}
+.header::before{content:'';position:absolute;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(178,162,139,.2);opacity:0;transition:opacity .5s var(--ease)}
+.header.scrolled::before{opacity:1}
+.header-logo{font-family:var(--sans);font-size:1.4rem;font-weight:500;letter-spacing:.2rem;color:var(--night-ink);position:relative;z-index:1;text-decoration:none}
+.header-logo em{font-style:normal;color:var(--blue-l)}
+.header.on-light .header-logo{color:var(--ink)}
+.header.on-light .header-logo em{color:var(--blue)}
+.header-nav{display:none;align-items:center;gap:2.5rem;position:relative;z-index:1}
+@media(min-width:1280px){.header-nav{display:flex}}
+.header-nav a{font-family:var(--sans);font-size:1.2rem;font-weight:400;color:var(--night-ink);text-decoration:none;opacity:.6;position:relative;padding-bottom:2px;transition:opacity .35s var(--ease)}
+.header-nav a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:currentcolor;transform:scaleX(0);transform-origin:100% 100%;transition:transform .5s var(--ease-cubic)}
+.header-nav a:hover{opacity:1}
+.header-nav a:hover::after{transform:scaleX(1);transform-origin:0 0}
+.header.on-light .header-nav a{color:var(--ink)}
+
+/* ── BTN ── */
+.btn{appearance:none;border:none;cursor:pointer;font-family:var(--sans);font-size:1.2rem;font-weight:500;height:4rem;line-height:1;padding:1rem 6rem 1rem 2rem;border-radius:2rem;position:relative;text-align:left;display:inline-flex;align-items:center;transition:color .8s var(--ease);will-change:transform;user-select:none}
+@media(min-width:1280px){.btn{font-size:1.4rem}}
+.btn__icon{position:absolute;inset:2px;display:flex;align-items:center;justify-content:flex-end;padding:1.2rem;border-radius:inherit;overflow:hidden}
+.btn__icon::before{content:'';position:absolute;left:0;top:0;width:100%;height:100%;border-radius:2rem;z-index:-1;transform:translateX(100%) translateX(-3.8rem);transition:transform .9s var(--ease)}
+.btn:hover .btn__icon::before{transform:none}
+.btn:hover{transition-delay:.2s}
+.btn--primary{background:var(--ink);color:var(--bg)}
+.btn--primary .btn__icon{color:var(--ink)}
+.btn--primary .btn__icon::before{background:var(--bg)}
+.btn--primary:hover{color:var(--ink)}
+.btn--light{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.15)}
+.btn--light .btn__icon{color:var(--night)}
+.btn--light .btn__icon::before{background:#fff}
+.btn--light:hover{color:var(--night)}
+.btn--header{position:relative;z-index:1;background:rgba(255,255,255,.1);color:var(--night-ink);height:3.4rem;font-size:1.1rem;padding:.8rem 5rem .8rem 1.6rem}
+.btn--header .btn__icon::before{background:var(--night-ink)}
+.btn--header .btn__icon{color:var(--night);padding:1rem}
+.btn--header:hover{color:var(--night)}
+.header.on-light .btn--header{background:var(--ink);color:var(--bg)}
+.header.on-light .btn--header .btn__icon{color:var(--ink)}
+.header.on-light .btn--header .btn__icon::before{background:var(--bg)}
+.header.on-light .btn--header:hover{color:var(--ink)}
+
+/* ══════════════════════════════════
+   HERO — dark cinematic with leaf bg
+   ══════════════════════════════════ */
+.hero{
+  position:relative;height:100vh;min-height:70rem;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:#071928;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:var(--leaf) center/cover;
+  opacity:.45;filter:saturate(1.3) brightness(.8);
+}
+.hero-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,25,40,.15) 0%,rgba(7,25,40,.4) 40%,rgba(7,25,40,.92) 100%);
+}
+.hero-glow{
+  position:absolute;width:50rem;height:50rem;border-radius:50%;
+  background:rgba(78,193,226,.08);filter:blur(12rem);
+  left:50%;top:30%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;
+  padding:0 3rem;
+}
+.hero-brand{
+  font-family:var(--sans);font-weight:500;letter-spacing:.25em;
+  color:#fff;margin-bottom:1.2rem;
+  font-size:4.4rem;
+}
+@media(min-width:768px){.hero-brand{font-size:6rem;letter-spacing:.22em}}
+@media(min-width:1280px){.hero-brand{font-size:8rem;letter-spacing:.2em}}
+.hero-brand span{
+  background:linear-gradient(90deg,var(--blue-l),#89D4EF,var(--blue-l));
+  background-clip:text;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-size:200%;animation:shine 10s linear infinite;
+}
+@keyframes shine{100%{background-position:200% center}}
+.hero-slogan{
+  font-size:1.6rem;font-weight:300;font-style:italic;
+  color:rgba(255,255,255,.45);letter-spacing:.1em;
+  margin-bottom:.4rem;
+}
+@media(min-width:768px){.hero-slogan{font-size:1.8rem}}
+@media(min-width:1280px){.hero-slogan{font-size:2rem}}
+.hero-slogan-cn{
+  font-family:var(--cn);font-size:1.2rem;font-weight:200;
+  color:rgba(255,255,255,.22);letter-spacing:.5rem;margin-bottom:3rem;
+}
+@media(min-width:1280px){.hero-slogan-cn{font-size:1.4rem}}
+.hero-btn-wrap{margin-bottom:4rem}
+.hero-meta{display:flex;justify-content:center;gap:4rem}
+.hero-meta-item{display:flex;flex-direction:column;gap:.3rem;text-align:center}
+.hero-meta-label{font-family:var(--mono);font-size:.9rem;color:rgba(255,255,255,.2);letter-spacing:.15rem}
+.hero-meta-value{font-size:1.2rem;color:rgba(255,255,255,.4)}
+.hero-scroll{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  font-family:var(--mono);font-size:.9rem;color:rgba(255,255,255,.15);letter-spacing:.2rem;
+}
+.hero-scroll-box{height:1.6rem;overflow:hidden}
+.hero-scroll-text{animation:scrollDown 3s ease infinite}
+@keyframes scrollDown{0%{transform:translateY(-110%)}30%,70%{transform:translateY(0)}100%{transform:translateY(110%)}}
+
+/* ── BRIDGES ── */
+.bridge{position:relative;height:12rem;overflow:hidden;pointer-events:none}
+.bridge--down{background:linear-gradient(180deg,var(--bg) 0%,var(--surface) 100%)}
+.bridge--up{background:linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%)}
+.bridge--to-dark{background:linear-gradient(180deg,var(--surface) 0%,var(--night) 100%)}
+.bridge--from-dark{background:linear-gradient(180deg,var(--night) 0%,var(--bg) 100%)}
+.bridge--to-surface{background:linear-gradient(180deg,var(--bg) 0%,var(--surface) 100%)}
+.bridge--hero{background:linear-gradient(180deg,#071928 0%,var(--bg) 100%)}
+.bridge-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--ink-06),var(--blue),var(--ink-06));opacity:.25}
+.bridge-dot{position:absolute;left:50%;top:50%;width:.6rem;height:.6rem;border-radius:50%;background:var(--blue);opacity:.3;transform:translate(-50%,-50%)}
+
+/* ── PHILOSOPHY ── */
+.philosophy{padding:14rem 0;position:relative;overflow:hidden}
+.philosophy-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 50%,rgba(14,127,168,.03),transparent 60%)}
+.philosophy-label{font-family:var(--mono);font-size:1rem;letter-spacing:.4rem;color:var(--blue);opacity:.5;margin-bottom:2rem}
+.philosophy-headline{font-size:4.8rem;font-weight:500;line-height:1.15;letter-spacing:-.03em;margin-bottom:.5rem}
+@media(min-width:768px){.philosophy-headline{font-size:7rem}}
+@media(min-width:1280px){.philosophy-headline{font-size:10rem;letter-spacing:-.06em}}
+.philosophy-headline span{display:block}
+.philosophy-sub{font-family:var(--sans);font-size:1.6rem;font-weight:400;color:var(--ink-50);margin-bottom:.6rem;letter-spacing:.15em;text-transform:uppercase}
+@media(min-width:1280px){.philosophy-sub{font-size:2rem}}
+.philosophy-cn{font-family:var(--cn);font-size:1.6rem;font-weight:300;color:var(--ink-40);line-height:2.2;margin-top:2rem;max-width:50rem}
+@media(min-width:1280px){.philosophy-cn{font-size:1.8rem}}
+
+/* ── DIVIDER ── */
+.divider{width:100%;max-width:120rem;margin:0 auto;border:none;border-top:1px solid var(--ink-06)}
+
+/* ── POEM ── */
+.poem{padding:12rem 0}
+.poem-block{max-width:56rem;margin:0 auto;position:relative;padding-left:2.5rem}
+.poem-block::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--blue),var(--blue-l),transparent);opacity:.4}
+.poem-en{font-family:var(--sans);font-size:1.6rem;font-weight:400;line-height:2.4;color:var(--ink-50);letter-spacing:.15em;text-transform:uppercase}
+.poem-cn{font-family:var(--cn);font-size:1.4rem;font-weight:200;line-height:2.4;color:var(--ink-40);margin-top:2rem}
+
+/* ══════════════════════════════════
+   ORGANIC PARALLAX PANELS 01-03
+   — clip-path blob reveal on scroll
+   ══════════════════════════════════ */
+.parallax-stack{position:relative}
+
+.parallax-panel{
+  position:sticky;top:0;
+  min-height:100vh;display:flex;align-items:center;
+  padding:10rem 0;overflow:hidden;will-change:transform;
+}
+.parallax-panel:nth-child(1){z-index:1;background:var(--bg)}
+.parallax-panel:nth-child(2){z-index:2;background:var(--surface)}
+.parallax-panel:nth-child(3){z-index:3;background:var(--bg)}
+
+/* organic image blob — each panel gets a different shape */
+.parallax-blob{
+  position:absolute;pointer-events:none;
+  background:var(--leaf) center/cover;
+  opacity:0;
+  transition:opacity 1.5s var(--ease), transform 2s var(--ease);
+  filter:saturate(1.1) brightness(.9);
+}
+.parallax-panel.in-view .parallax-blob{opacity:.22}
+
+.parallax-panel:nth-child(1) .parallax-blob{
+  width:45vw;height:50vh;
+  right:-5%;top:10%;
+  clip-path:polygon(25% 0%, 100% 0%, 100% 80%, 70% 100%, 0% 65%, 5% 20%);
+  border-radius:0;
+}
+.parallax-panel:nth-child(2) .parallax-blob{
+  width:40vw;height:55vh;
+  left:-3%;bottom:5%;
+  clip-path:ellipse(50% 48% at 50% 50%);
+}
+.parallax-panel:nth-child(3) .parallax-blob{
+  width:50vw;height:60vh;
+  right:-8%;bottom:-5%;
+  clip-path:polygon(20% 0%, 80% 5%, 100% 35%, 95% 80%, 60% 100%, 10% 90%, 0% 50%);
+}
+
+.parallax-panel-top{position:absolute;top:0;left:0;right:0;height:8rem;pointer-events:none}
+.parallax-panel:nth-child(2) .parallax-panel-top{background:linear-gradient(180deg,var(--surface),transparent);box-shadow:0 -2rem 6rem rgba(46,37,33,.04)}
+.parallax-panel:nth-child(3) .parallax-panel-top{background:linear-gradient(180deg,var(--bg),transparent);box-shadow:0 -2rem 6rem rgba(46,37,33,.04)}
+
+.parallax-inner{
+  display:grid;grid-template-columns:1fr;gap:4rem;
+  max-width:120rem;margin:0 auto;padding:0 var(--gutter);position:relative;z-index:2;
+}
+@media(min-width:768px){.parallax-inner{grid-template-columns:5fr 7fr;gap:6rem;align-items:center;padding:0 3rem}}
+
+.parallax-num{font-family:var(--mono);font-size:8rem;font-weight:500;color:var(--blue);opacity:.06;line-height:1;margin-bottom:1rem}
+@media(min-width:1280px){.parallax-num{font-size:12rem}}
+.parallax-num-label{font-family:var(--mono);font-size:1rem;letter-spacing:.3rem;color:var(--blue);opacity:.4;margin-top:-1rem;margin-bottom:1.5rem}
+.parallax-title{font-size:3.6rem;font-weight:500;line-height:1.1;letter-spacing:-.02em;margin-bottom:.5rem}
+@media(min-width:1280px){.parallax-title{font-size:5.6rem}}
+.parallax-title-cn{font-family:var(--cn);font-size:1.6rem;font-weight:300;color:var(--ink-40)}
+.parallax-text{font-size:1.4rem;line-height:2;color:var(--ink-60);margin-bottom:1.6rem}
+.parallax-text:last-of-type{margin-bottom:0}
+.parallax-text-cn{font-family:var(--cn);font-size:1.3rem;font-weight:300;line-height:2;color:var(--ink-40);margin-top:1.2rem}
+
+.parallax-panel .parallax-inner > *{opacity:0;transform:translateY(3rem);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.parallax-panel.in-view .parallax-inner > *:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.1s}
+.parallax-panel.in-view .parallax-inner > *:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.3s}
+
+/* ── FULL-BLEED IMAGE ── */
+.full-image{width:100%;position:relative;overflow:hidden;height:60vh;min-height:36rem}
+.full-image img{width:100%;height:120%;object-fit:cover;display:block;will-change:transform}
+.full-image-cap{position:absolute;bottom:2rem;left:3rem;font-family:var(--mono);font-size:1rem;letter-spacing:.3rem;color:rgba(255,255,255,.3)}
+
+/* ── PRODUCTS ── */
+.products{padding:14rem 0}
+.section-label{font-family:var(--mono);font-size:1rem;letter-spacing:.4rem;color:var(--blue);opacity:.5;margin-bottom:1.5rem}
+.section-title{font-size:6rem;font-weight:500;line-height:1;letter-spacing:-.04em;margin-bottom:.6rem}
+@media(min-width:1280px){.section-title{font-size:10rem;letter-spacing:-.06em}}
+.section-title-cn{font-family:var(--cn);font-size:1.6rem;font-weight:300;color:var(--ink-40);margin-bottom:3rem}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:6rem;max-width:90rem;margin-left:auto;margin-right:auto}
+@media(max-width:680px){.product-grid{grid-template-columns:1fr;max-width:30rem}}
+.product-card{background:var(--surface);border-radius:1rem;padding:4rem 3rem;text-align:center;transition:transform .5s var(--ease),box-shadow .5s var(--ease);position:relative;overflow:hidden}
+.product-card:hover{transform:translateY(-.5rem);box-shadow:0 2rem 5rem rgba(14,127,168,.08)}
+.product-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:50%;background:radial-gradient(ellipse at 50% 100%,var(--blue-glow),transparent 70%);opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.product-card:hover::before{opacity:.3}
+.product-icon{width:7rem;height:7rem;margin:0 auto 2rem;border:1px solid var(--ink-10);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .5s var(--ease)}
+.product-card:hover .product-icon{transform:scale(1.08)}
+.product-name{font-size:1.8rem;font-weight:500;margin-bottom:.2rem}
+.product-name-cn{font-family:var(--cn);font-size:1.3rem;font-weight:300;color:var(--ink-40);margin-bottom:1.5rem}
+.product-desc{font-size:1.3rem;line-height:1.8;color:var(--ink-60)}
+.product-desc-cn{font-family:var(--cn);font-size:1.1rem;font-weight:200;line-height:1.7;color:var(--ink-40);margin-top:.5rem}
+
+/* ── PALETTE ── */
+.palette{background:var(--surface);padding:10rem 0}
+.palette-row{display:flex;justify-content:center;gap:6rem;margin-top:4rem;flex-wrap:wrap}
+.palette-chip{text-align:center;cursor:default}
+.palette-dot{width:7rem;height:7rem;border-radius:50%;margin:0 auto 1.4rem;position:relative;transition:transform .4s var(--ease)}
+.palette-chip:hover .palette-dot{transform:scale(1.08)}
+.palette-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--ink-10)}
+.palette-name{font-size:1.4rem;font-weight:500;margin-bottom:.2rem}
+.palette-name-cn{font-family:var(--cn);font-size:1.2rem;font-weight:300;color:var(--ink-40)}
+.palette-tag{font-family:var(--mono);font-size:.9rem;letter-spacing:.15rem;color:var(--blue);margin-top:.5rem;background:rgba(14,127,168,.06);padding:.2rem 1rem;border-radius:10rem;display:inline-block}
+
+/* ── DARK SECTION ── */
+.dark-section{background:var(--night);color:var(--night-ink);padding:14rem 0;position:relative;overflow:hidden}
+.dark-glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--blue-glow),transparent 70%);filter:blur(8rem)}
+.dark-glow--1{width:40rem;height:40rem;top:-14rem;right:-10rem}
+.dark-glow--2{width:25rem;height:25rem;bottom:-8rem;left:-5rem;opacity:.4}
+.dark-header{margin-bottom:6rem}
+.dark-label{font-family:var(--mono);font-size:1rem;letter-spacing:.4rem;color:var(--blue-l);opacity:.5;margin-bottom:1.5rem}
+.dark-title{font-size:6rem;font-weight:500;line-height:1;letter-spacing:-.04em;margin-bottom:.8rem}
+@media(min-width:1280px){.dark-title{font-size:10rem;letter-spacing:-.06em}}
+.dark-title-cn{font-family:var(--cn);font-size:1.8rem;font-weight:300;color:var(--night-ink-60);margin-bottom:.5rem}
+.dark-inv{font-family:var(--mono);font-size:1rem;letter-spacing:.2rem;color:var(--blue-l);opacity:.35}
+.dark-grid{display:grid;grid-template-columns:1fr;gap:5rem}
+@media(min-width:768px){.dark-grid{grid-template-columns:1fr 1fr;gap:6rem}}
+.dark-text{font-size:1.4rem;line-height:2;color:var(--night-ink-60);margin-bottom:1.2rem}
+.dark-text-cn{font-family:var(--cn);font-size:1.4rem;font-weight:300;line-height:2.2;color:var(--night-ink-45);margin-top:1rem}
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem}
+@media(max-width:680px){.specs-grid{grid-template-columns:1fr}}
+.spec{border-top:1px solid var(--night-border);padding-top:1.4rem;transition:border-color .4s var(--ease)}
+.spec:hover{border-color:rgba(78,193,226,.3)}
+.spec-label{font-family:var(--mono);font-size:.9rem;letter-spacing:.2rem;color:var(--blue-l);opacity:.5;margin-bottom:.5rem;text-transform:uppercase}
+.spec-val{font-size:1.4rem;color:var(--night-ink-80);font-weight:400;margin-bottom:.3rem}
+.spec-val-cn{font-family:var(--cn);font-size:1.2rem;font-weight:300;color:var(--night-ink-45)}
+
+/* ── IMAGE PAIR ── */
+.img-pair{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;overflow:hidden}
+.img-pair img{width:100%;height:36rem;object-fit:cover;display:block;will-change:transform}
+@media(max-width:680px){.img-pair{grid-template-columns:1fr}.img-pair img{height:24rem}}
+
+/* ── NOTES ── */
+.notes{background:var(--surface);padding:10rem 0}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem}
+@media(max-width:680px){.notes-grid{grid-template-columns:1fr}}
+.note-card{background:var(--bg);border-radius:1rem;padding:3.5rem 2.5rem;text-align:center;transition:transform .4s var(--ease)}
+.note-card:hover{transform:translateY(-.3rem)}
+.note-title{font-size:1.6rem;font-weight:500;margin-bottom:.3rem}
+.note-title-cn{font-family:var(--cn);font-size:1.2rem;font-weight:300;color:var(--ink-40);margin-bottom:1.5rem}
+.note-text{font-size:1.2rem;line-height:1.9;color:var(--ink-60)}
+.note-text-cn{font-family:var(--cn);font-size:1.1rem;font-weight:200;line-height:1.9;color:var(--ink-40);margin-top:.6rem}
+
+/* ── CLOSING ── */
+.closing{padding:16rem 0;text-align:center;position:relative;background:var(--bg);overflow:hidden}
+.closing-glow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50rem;height:50rem;border-radius:50%;background:radial-gradient(circle,rgba(14,127,168,.05),transparent 60%);filter:blur(6rem);pointer-events:none}
+.closing-eyebrow{font-family:var(--mono);font-size:1rem;letter-spacing:.4rem;color:var(--blue);opacity:.4;margin-bottom:3rem}
+.closing-title{font-size:4.8rem;font-weight:500;line-height:1.15;letter-spacing:-.03em;margin-bottom:1rem;position:relative}
+@media(min-width:768px){.closing-title{font-size:7rem}}
+@media(min-width:1280px){.closing-title{font-size:10rem;letter-spacing:-.06em}}
+.closing-title span{display:block}
+.closing-cn{font-family:var(--cn);font-size:1.6rem;font-weight:300;line-height:2.2;color:var(--ink-40);max-width:40rem;margin:2rem auto 0;position:relative}
+@media(min-width:1280px){.closing-cn{font-size:1.8rem}}
+.closing-divider{width:4rem;height:1px;background:var(--blue);opacity:.3;margin:3rem auto}
+.closing-quote{font-family:var(--sans);font-size:1.4rem;font-weight:400;line-height:2;color:var(--ink-50);max-width:50rem;margin:0 auto;position:relative;letter-spacing:.12em;text-transform:uppercase}
+.closing-quote-cn{font-family:var(--cn);font-size:1.3rem;font-weight:200;line-height:2;color:var(--ink-40);margin-top:1rem}
+
+/* ── FOOTER ── */
+.footer{background:var(--night);padding:10rem 0 6rem;text-align:center;position:relative;overflow:hidden}
+.footer-glow{position:absolute;width:30rem;height:15rem;border-radius:50%;bottom:-6rem;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(14,127,168,.06),transparent 70%);filter:blur(4rem)}
+.footer-logo{font-family:var(--sans);font-size:2.4rem;font-weight:500;letter-spacing:.1rem;color:#fff;margin-bottom:.8rem}
+.footer-logo em{font-style:normal;color:var(--blue-l)}
+.footer-sl{font-size:1.4rem;color:var(--night-ink-30);margin-bottom:.3rem}
+.footer-cn{font-family:var(--cn);font-size:1.1rem;font-weight:200;color:var(--night-ink-15);letter-spacing:.4rem;margin-bottom:3.5rem}
+.footer-links{display:flex;justify-content:center;gap:3rem;margin-bottom:4rem}
+.footer-links a{font-size:1.2rem;color:var(--night-ink-30);text-decoration:none;transition:color .35s var(--ease)}
+.footer-links a:hover{color:var(--blue-l)}
+.footer-copy{font-family:var(--mono);font-size:.9rem;color:var(--night-ink-15);letter-spacing:.2rem}
+
+/* ── SCROLL ANIMATIONS ── */
+[data-anim]{opacity:0;transform:translateY(2.5rem);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-anim].visible{opacity:1;transform:translateY(0)}
+[data-anim="stagger"] > *{opacity:0;transform:translateY(1.5rem);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+[data-anim="stagger"].visible > *{opacity:1;transform:translateY(0)}
+[data-anim="stagger"].visible > *:nth-child(1){transition-delay:.05s}
+[data-anim="stagger"].visible > *:nth-child(2){transition-delay:.12s}
+[data-anim="stagger"].visible > *:nth-child(3){transition-delay:.19s}
+[data-anim="stagger"].visible > *:nth-child(4){transition-delay:.26s}
+[data-anim="stagger"].visible > *:nth-child(5){transition-delay:.33s}
+[data-anim="stagger"].visible > *:nth-child(6){transition-delay:.40s}
+[data-anim="stagger"].visible > *:nth-child(7){transition-delay:.47s}
+[data-anim="stagger"].visible > *:nth-child(8){transition-delay:.54s}
+
+/* ── BG PICKER ── */
+.bg-picker{position:fixed;bottom:1.8rem;left:1.8rem;z-index:60;background:var(--elevated);border-radius:1rem;padding:1rem 1.4rem;display:flex;align-items:center;gap:1rem;box-shadow:0 .4rem 2rem rgba(46,37,33,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bg-picker-label{font-family:var(--mono);font-size:.9rem;color:var(--ink-40);letter-spacing:.1rem}
+.bg-picker-dots{display:flex;gap:.6rem}
+.bg-dot{width:2.2rem;height:2.2rem;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:border-color .3s var(--ease),transform .2s}
+.bg-dot:hover{transform:scale(1.15)}
+.bg-dot.active{border-color:var(--ink)}
+.bg-dot[data-theme="dark"].active{border-color:var(--blue-l)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:680px){
+  html{font-size:10px}
+  .hero-content{padding:0 2rem}
+  .hero-meta{flex-direction:column;gap:1.5rem}
+  .hero-brand{font-size:3.6rem;letter-spacing:.15em}
+  .specs-grid{grid-template-columns:1fr}
+  .palette-row{gap:3rem}
+  .dark-section{padding:10rem 0}
+  .dark-title{font-size:5rem}
+  .parallax-panel{min-height:auto;padding:8rem 0}
+  .parallax-num{font-size:6rem}
+  .parallax-blob{display:none}
+  .bridge{height:6rem}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"><span id="cursorText"></span></div>
+
+<div class="bg-picker">
+  <span class="bg-picker-label">BG</span>
+  <div class="bg-picker-dots">
+    <div class="bg-dot active" style="background:#FCF6EC" data-bg="#FCF6EC" data-surface="#F1E9DD" data-elevated="#EFE9DF" title="Cream"></div>
+    <div class="bg-dot" style="background:#F5F5F0" data-bg="#F5F5F0" data-surface="#EAEAE3" data-elevated="#E5E5DE" title="Cool Gray"></div>
+    <div class="bg-dot" style="background:#F0F4F8" data-bg="#F0F4F8" data-surface="#E2E8EE" data-elevated="#D8DFE7" title="Ice Blue"></div>
+    <div class="bg-dot" style="background:#FFFFFF;border:1px solid rgba(0,0,0,.1)" data-bg="#FFFFFF" data-surface="#F5F5F5" data-elevated="#EBEBEB" title="Pure White"></div>
+    <div class="bg-dot" style="background:#1D1916" data-bg="#1D1916" data-surface="#2C2722" data-elevated="#3A3330" data-theme="dark" title="Dark"></div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="header-logo">LEAVE<em>BOX</em></a>
+    <nav class="header-nav">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#story">Story</a>
+      <a href="#material">Material</a>
+      <a href="#products">Products</a>
+    </nav>
+    <button class="btn btn--header">
+      Pre-Order
+      <span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content" data-anim>
+    <h1 class="hero-brand">LEAVE<span>BOX</span></h1>
+    <p class="hero-slogan">Wander Leaf, Wonder Life.</p>
+    <p class="hero-slogan-cn">一叶游牧，栖遇万象</p>
+    <div class="hero-btn-wrap">
+      <button class="btn btn--light" data-cursor="Explore collection">
+        Discover
+        <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </button>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">MATERIAL</span>
+        <span class="hero-meta-value">Natural Teak Leaf</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">ORIGIN</span>
+        <span class="hero-meta-value">Latitude 17°N in Thailand</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">BY</span>
+        <span class="hero-meta-value">跳格 OutBox</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-box"><span class="hero-scroll-text">SCROLL</span></div>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<div class="bridge bridge--hero"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ PHILOSOPHY ════════ -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-bg"></div>
+  <div class="container" data-anim>
+    <div class="philosophy-label">PHILOSOPHY</div>
+    <h2 class="philosophy-headline"><span>Inspired by</span><span>Conscious Living</span></h2>
+    <p class="philosophy-sub">Beyond the Expected</p>
+    <p class="philosophy-sub">Curated for Curious Souls</p>
+    <div class="philosophy-cn"><p>植根于可持续的生活意识，与不可预测的创造者同行</p></div>
+  </div>
+</section>
+
+<div class="bridge bridge--up"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ POEM ════════ -->
+<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ ORGANIC PARALLAX PANELS ════════ -->
+<div class="parallax-stack">
+  <div class="parallax-panel" data-parallax>
+    <div class="parallax-blob"></div>
+    <div class="parallax-panel-top"></div>
+    <div class="parallax-inner">
+      <div>
+        <div class="parallax-num">01</div>
+        <div class="parallax-num-label">THE UNPREDICTABLE EVERYTHING</div>
+        <div class="parallax-title">The Unpredictable Everything</div>
+        <div class="parallax-title-cn">不可预测的一切</div>
+      </div>
+      <div>
+        <p class="parallax-text">Every leaf is different. Hand-dyed and pressed from natural teak leaves, the colour and texture of every finished product is unpredictable — and therefore irreplaceable.</p>
+        <p class="parallax-text">Like the nomadic path of every creator, nothing worth making comes with a formula. The beauty is in the accident, the imperfection, the unrepeatable moment.</p>
+        <p class="parallax-text-cn">每一片叶子都不同。纯天然的叶子经过手工染色与压制，最终的每一个产品颜色都不可预测，也因此不可替代。和创造者的游牧旅途一样，所有值得做的事都没有参考答案。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="parallax-panel" data-parallax>
+    <div class="parallax-blob"></div>
+    <div class="parallax-panel-top"></div>
+    <div class="parallax-inner">
+      <div>
+        <div class="parallax-num">02</div>
+        <div class="parallax-num-label">A SUSTAINABLE WAY OF LIVING</div>
+        <div class="parallax-title">A Sustainable Way of Living</div>
+        <div class="parallax-title-cn">可持续的生活方式</div>
+      </div>
+      <div>
+        <p class="parallax-text">Every LeaveBox product is made from pure natural materials. A leaf on a tree never burns out — it simply receives sunlight, catches rain, and slowly becomes its own shape.</p>
+        <p class="parallax-text">Creators are a niche tribe: they build sustainable, socially valuable things, and they need a sustainable self to match. This is not luxury — it's alignment.</p>
+        <p class="parallax-text-cn">LeaveBox 每一件产品都由纯天然材料制作。一片叶子长在树上的时候不会焦虑，它接受阳光、承接雨水，然后慢慢变成自己的形状。创造者是一波小众的人，他们做可持续的、对社会有价值的事情，同样也需要一个可持续的自我。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="parallax-panel" data-parallax>
+    <div class="parallax-blob"></div>
+    <div class="parallax-panel-top"></div>
+    <div class="parallax-inner">
+      <div>
+        <div class="parallax-num">03</div>
+        <div class="parallax-num-label">ALL THE WAY TO THE SEA</div>
+        <div class="parallax-title">All the Way to the Sea</div>
+        <div class="parallax-title-cn">一直游牧到海洋</div>
+      </div>
+      <div>
+        <p class="parallax-text">Fold your hard-earned cards into a sail and let the wind carry you toward an ever-freer sea. Creators are perpetual nomads — from one venture to the next, one city to another.</p>
+        <p class="parallax-text">The ground keeps changing, but the bearing is always further. When nomadic civilisation turned toward the ocean, it was the sea that forged the bravest founders.</p>
+        <p class="parallax-text-cn">把挣来的名片折进风帆，鼓鼓的帆盛满风，游向越来越自由的大海。创造者一直在游牧和探索，从一个项目到下一个项目，从一座城市到另一座城市。脚下的路换了很多次，但方向始终是往更远的地方去。当游牧文明走向海洋文明，正是海洋催生出了一批最勇敢的创业者。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL IMAGE -->
+<div class="full-image" data-img-parallax>
+  <img src="./6be7be48264528fa96cb05e2f26a2302.jpg" alt="Teak blue leaf texture">
+  <div class="full-image-cap">TEAK BLUE — NO PANTONE</div>
+</div>
+
+<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ PRODUCTS ════════ -->
+<section class="products" id="products">
+  <div class="container">
+    <div data-anim>
+      <div class="section-label" style="text-align:center">PRODUCTS</div>
+      <h2 class="section-title" style="text-align:center">Product<br>Set</h2>
+      <p class="section-title-cn" style="text-align:center">产品集</p>
+    </div>
+    <div class="product-grid" data-anim="stagger">
+      <div class="product-card" data-cursor="View details">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="8" y="10" width="32" height="22" rx="3"/><circle cx="24" cy="21" r="4"/><line x1="8" y1="36" x2="40" y2="36"/><line x1="14" y1="40" x2="34" y2="40"/></svg>
+        </div>
+        <div class="product-name">Luggage Tag</div>
+        <div class="product-name-cn">行李牌</div>
+        <p class="product-desc">Every departure is a new beginning — live like a nomad.</p>
+        <p class="product-desc-cn">每次出发都是新的开始，要像游牧民族一样去生活。</p>
+      </div>
+      <div class="product-card" data-cursor="View details">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="8" y="6" width="32" height="36" rx="3"/><line x1="14" y1="14" x2="34" y2="14"/><line x1="14" y1="20" x2="28" y2="20"/><line x1="14" y1="26" x2="30" y2="26"/></svg>
+        </div>
+        <div class="product-name">Card Holder</div>
+        <div class="product-name-cn">卡包</div>
+        <p class="product-desc">Borders are fiction — find your pass to cross them.</p>
+        <p class="product-desc-cn">边界是虚构的，找到跨越它的通行证。</p>
+      </div>
+      <div class="product-card" data-cursor="View details">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="6" y="12" width="36" height="24" rx="4"/><line x1="6" y1="20" x2="42" y2="20"/><rect x="10" y="28" width="12" height="4" rx="1"/></svg>
+        </div>
+        <div class="product-name">Wallet</div>
+        <div class="product-name-cn">钱包</div>
+        <p class="product-desc">On this unpredictable voyage, may the wind fill your sails.</p>
+        <p class="product-desc-cn">不可预测的旅途里，祝我们都风生水起。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--to-surface"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- PALETTE -->
+<section class="palette">
+  <div class="container" data-anim>
+    <div class="section-label" style="text-align:center">PALETTE</div>
+    <h2 class="section-title" style="text-align:center">Three<br>Colours</h2>
+    <p class="section-title-cn" style="text-align:center">三种叶子的颜色</p>
+    <div class="palette-row">
+      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#0E7FA8,#085E80)"></div><div class="palette-name">Teak Blue</div><div class="palette-name-cn">柚木蓝</div><div class="palette-tag">SIGNATURE</div></div>
+      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#4a7c4a,#2d5a2d)"></div><div class="palette-name">Natural Green</div><div class="palette-name-cn">自然绿</div></div>
+      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#2a8c7a,#1a6b5a)"></div><div class="palette-name">Turkish Green</div><div class="palette-name-cn">土耳其绿</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--to-dark"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ MATERIAL ════════ -->
+<section class="dark-section" id="material">
+  <div class="dark-glow dark-glow--1"></div>
+  <div class="dark-glow dark-glow--2"></div>
+  <div class="container">
+    <div class="dark-header" data-anim>
+      <div class="dark-label">LEAF LEATHER · PATENTED</div>
+      <h2 class="dark-title">Leaf<br>Leather</h2>
+      <div class="dark-title-cn">树叶皮革</div>
+      <div class="dark-inv">MR.LEAFLEATHER® THAILAND</div>
+    </div>
+    <div class="dark-grid">
+      <div data-anim>
+        <p class="dark-text">Born from the teak tree — king of the tropical forests near latitude 17°N — whose enormous, resilient leaves once roofed tribal dwellings.</p>
+        <p class="dark-text">LeaveBox partners with LEAFLEATHER. The bio-material is developed by Mr.LEAFLEATHER® Thailand, applying architectural structural logic to transform natural teak leaves into a high-performance sustainable material.</p>
+        <p class="dark-text">Fully waterproof, remarkably durable, and cleanable with nothing more than a damp cloth.</p>
+        <p class="dark-text-cn">柚木，生长于北纬17度一带热带地区的树中之王，硕大坚韧的叶片曾被用作部落建筑的屋顶材料。</p>
+        <p class="dark-text-cn">本产品与LEAFLEATHER合作，所使用的生物材料均由 Mr.LEAFLEATHER® Thailand 研发，依托建筑学结构逻辑，将天然柚木叶转化为高性能可持续材料。100% 防水，坚韧程度媲美动物皮革，湿布擦拭即可去除污渍。</p>
+      </div>
+      <div class="specs-grid" data-anim="stagger">
+        <div class="spec"><div class="spec-label">Origin</div><div class="spec-val">Latitude 17°N, Thailand</div><div class="spec-val-cn">北纬17度 · 泰国</div></div>
+        <div class="spec"><div class="spec-label">Patent</div><div class="spec-val">Mr.LEAFLEATHER®</div><div class="spec-val-cn">专利生物材料技术</div></div>
+        <div class="spec"><div class="spec-label">Material</div><div class="spec-val">Pure Natural Teak Leaf</div><div class="spec-val-cn">纯天然柚木叶</div></div>
+        <div class="spec"><div class="spec-label">Uniqueness</div><div class="spec-val">Every Piece Is One of a Kind</div><div class="spec-val-cn">每件产品纹理独一无二</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--from-dark"></div>
+
+<!-- CRAFT IMAGES -->
+<div class="img-pair" data-img-parallax>
+  <img src="./6be7be48264528fa96cb05e2f26a2302.jpg" alt="Leaf leather texture">
+  <img src="./6be7be48264528fa96cb05e2f26a2302.jpg" alt="Leaf leather detail" style="object-position:right center">
+</div>
+
+<div class="bridge bridge--to-surface"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- POEM -->
+<section class="poem" id="story">
+  <div class="container">
+    <div class="poem-block" data-anim>
+      <p class="poem-en">The veins of a leaf trace across its surface,<br>unfolding into a boundless plain.<br>I'll tuck each card I've earned<br>into these small boxes,<br>and the boxes, swollen with wind,<br>will wander all the way to the sea.</p>
+      <p class="poem-cn">树叶的经络游走在叶面，<br>舒展成无垠旷野。<br>我会把一张张自己挣来的名片<br>放进这些小小的 box 里，<br>装着战利品的box，会盛满风，一直游牧到海洋。</p>
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- NOTES -->
+<section class="notes">
+  <div class="container" data-anim>
+    <div class="section-label" style="text-align:center">SHOPPING NOTES</div>
+    <div class="notes-grid">
+      <div class="note-card"><div class="note-title">About the Product</div><div class="note-title-cn">关于产品</div><p class="note-text">No two teak leaves are alike; every product is one of a kind. Some carry the trace of a branch, others a richer vein texture. The actual item received shall prevail.</p><p class="note-text-cn">世界上没有两片完全相同的柚木叶，每一件产品都独一无二。有些保留了树干的痕迹，有些拥有更丰富的叶脉纹理，请以收到实物为准。</p></div>
+      <div class="note-card"><div class="note-title">Colour Variance</div><div class="note-title-cn">关于色差</div><p class="note-text">All photos are shot from the real item with minimal brightness adjustment. Slight colour differences may occur due to lighting and screen settings.</p><p class="note-text-cn">产品图为 100% 实物拍摄，仅做亮度微调。因拍摄光线与显示器差异，可能存在轻微色差。</p></div>
+      <div class="note-card"><div class="note-title">Care &amp; Cleaning</div><div class="note-title-cn">关于清洗</div><p class="note-text">Leaf Leather is 100% waterproof with durability comparable to animal leather. Simply wipe with a damp cloth. Sizes may vary ±1–2 cm due to handmade measurement.</p><p class="note-text-cn">树叶皮革 100% 防水，坚韧程度媲美动物皮革。湿布擦拭即可去除污渍。尺寸因手工测量可能有 1-2cm 误差。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE: notes → closing (closing now BELOW notes) -->
+<div class="bridge bridge--up"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ CLOSING ════════ -->
+<section class="closing">
+  <div class="closing-glow"></div>
+  <div class="container" data-anim>
+    <div class="closing-eyebrow">LEAVEBOX</div>
+    <h2 class="closing-title"><span>Inspired by</span><span>Conscious Living</span></h2>
+    <div class="closing-cn"><p>植根于可持续的生活意识，与不可预测的创造者同行</p></div>
+    <div class="closing-divider"></div>
+    <p class="closing-quote">Beyond the Expected · Curated for Curious Souls</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="footer-logo">LEAVE<em>BOX</em></div>
+  <div class="footer-sl">Wander Leaf, Wonder Life.</div>
+  <div class="footer-cn">一叶游牧，栖遇万象</div>
+  <div class="footer-links"><a href="#">Instagram</a><a href="#">WeChat</a><a href="#">Contact</a></div>
+  <div class="footer-copy">A sub-brand of 跳格 OutBox</div>
+</footer>
+
+<script>
+const animObs = new IntersectionObserver(e => {e.forEach(i => {if(i.isIntersecting) i.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('[data-anim]').forEach(el => animObs.observe(el));
+
+const panels = document.querySelectorAll('[data-parallax]');
+const panelObs = new IntersectionObserver(e => {e.forEach(i => {i.target.classList.toggle('in-view',i.isIntersecting)})},{threshold:.25});
+panels.forEach(p => panelObs.observe(p));
+
+function imageParallax(){
+  const vh = window.innerHeight;
+  document.querySelectorAll('[data-img-parallax]').forEach(w => {
+    const r = w.getBoundingClientRect();
+    const p = Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+    w.querySelectorAll('img').forEach(img => {img.style.transform = `translateY(${(p-0.5)*-40}px)`});
+  });
+  panels.forEach(panel => {
+    const r = panel.getBoundingClientRect();
+    const p = 1-(r.top/vh);
+    if(p > -0.5 && p < 2){
+      const blob = panel.querySelector('.parallax-blob');
+      if(blob) blob.style.transform = `translateY(${p*-30}px) scale(${1+Math.max(0,p)*0.06}) rotate(${p*2}deg)`;
+    }
+  });
+}
+window.addEventListener('scroll',()=>requestAnimationFrame(imageParallax),{passive:true});
+
+const heroContent = document.querySelector('.hero-content');
+const heroGlow = document.querySelector('.hero-glow');
+function heroParallax(){
+  const y = window.scrollY, vh = window.innerHeight;
+  if(y < vh){
+    const r = y/vh;
+    heroContent.style.transform = `translateY(${r*-60}px)`;
+    heroContent.style.opacity = 1-r*1.3;
+    heroGlow.style.transform = `translate(-50%,-50%) translateY(${r*60}px) scale(${1+r*0.4})`;
+  }
+}
+window.addEventListener('scroll',()=>requestAnimationFrame(heroParallax),{passive:true});
+
+const header = document.getElementById('header');
+const hero = document.getElementById('hero');
+function updateHeader(){
+  const y = window.scrollY;
+  header.classList.toggle('scrolled',y > 80);
+  const hb = hero.offsetHeight;
+  const m = document.getElementById('material');
+  const mt = m?m.offsetTop-100:Infinity, mb = m?m.offsetTop+m.offsetHeight:Infinity;
+  const f = document.querySelector('.footer');
+  const ft = f?f.offsetTop-100:Infinity;
+  header.classList.toggle('on-light',!((y<hb-200)||(y>=mt&&y<mb)||(y>=ft)));
+}
+window.addEventListener('scroll',()=>requestAnimationFrame(updateHeader));
+updateHeader();
+
+document.querySelectorAll('.header-nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const h=a.getAttribute('href');if(!h.startsWith('#'))return;
+    e.preventDefault();const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+const cursor=document.getElementById('cursor'),cursorText=document.getElementById('cursorText');
+document.addEventListener('mousemove',e=>{cursor.style.transform=`translate3d(${e.clientX+16}px,${e.clientY-20}px,0)`});
+document.querySelectorAll('[data-cursor]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursorText.textContent=el.dataset.cursor;cursor.classList.add('active')});
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('active'));
+});
+if('ontouchstart' in window)cursor.style.display='none';
+
+const dots=document.querySelectorAll('.bg-dot'),root=document.documentElement;
+dots.forEach(dot=>{
+  dot.addEventListener('click',()=>{
+    dots.forEach(d=>d.classList.remove('active'));dot.classList.add('active');
+    const dk=dot.dataset.theme==='dark';
+    if(dk){root.style.setProperty('--bg','#1D1916');root.style.setProperty('--surface','#2C2722');root.style.setProperty('--elevated','#3A3330');root.style.setProperty('--ink','#FCF6EC');root.style.setProperty('--ink-60','rgba(252,246,236,.6)');root.style.setProperty('--ink-40','rgba(252,246,236,.4)');root.style.setProperty('--ink-20','rgba(252,246,236,.2)');root.style.setProperty('--ink-10','rgba(252,246,236,.1)');root.style.setProperty('--ink-06','rgba(252,246,236,.06)');}
+    else{root.style.setProperty('--bg',dot.dataset.bg);root.style.setProperty('--surface',dot.dataset.surface);root.style.setProperty('--elevated',dot.dataset.elevated);root.style.setProperty('--ink','#2E2521');root.style.setProperty('--ink-60','rgba(46,37,33,.6)');root.style.setProperty('--ink-40','rgba(46,37,33,.4)');root.style.setProperty('--ink-20','rgba(46,37,33,.2)');root.style.setProperty('--ink-10','rgba(46,37,33,.1)');root.style.setProperty('--ink-06','rgba(46,37,33,.06)');}
+    updateHeader();
+  });
+});
+</script>
+</body>
+</html>

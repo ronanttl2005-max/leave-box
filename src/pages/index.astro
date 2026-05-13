@@ -1,0 +1,317 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LeaveBox — Wander Leaf, Wonder Life</title>
+<link
+  href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Bebas+Neue&family=Azeret+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+</head>
+<body>
+
+<div class="cursor" id="cursor"><span id="cursorText"></span></div>
+
+<div class="bg-picker">
+  <span class="bg-picker-label">BG</span>
+  <div class="bg-picker-dots">
+    <div class="bg-dot active" style="background:#FCF6EC" data-bg="#FCF6EC" data-surface="#F1E9DD" data-elevated="#EFE9DF" title="Cream"></div>
+    <div class="bg-dot" style="background:#F5F5F0" data-bg="#F5F5F0" data-surface="#EAEAE3" data-elevated="#E5E5DE" title="Cool Gray"></div>
+    <div class="bg-dot" style="background:#F0F4F8" data-bg="#F0F4F8" data-surface="#E2E8EE" data-elevated="#D8DFE7" title="Ice Blue"></div>
+    <div class="bg-dot" style="background:#FFFFFF;border:1px solid rgba(0,0,0,.1)" data-bg="#FFFFFF" data-surface="#F5F5F5" data-elevated="#EBEBEB" title="Pure White"></div>
+    <div class="bg-dot" style="background:#1D1916" data-bg="#1D1916" data-surface="#2C2722" data-elevated="#3A3330" data-theme="dark" title="Dark"></div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="header-logo">LEAVE<em>BOX</em></a>
+    <nav class="header-nav">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#story">Story</a>
+      <a href="#material">Material</a>
+      <a href="#products">Products</a>
+    </nav>
+    <button class="btn btn--header">
+      Pre-Order
+      <span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content" data-anim>
+    <h1 class="hero-brand">LEAVE<span>BOX</span></h1>
+    <p class="hero-slogan">Wander Leaf, Wonder Life.</p>
+    <p class="hero-slogan-cn">一叶游牧，栖遇万象</p>
+    <div class="hero-btn-wrap">
+      <button class="btn btn--light" data-cursor="Explore collection">
+        Discover
+        <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </button>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">MATERIAL</span>
+        <span class="hero-meta-value">Natural Teak Leaf</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">ORIGIN</span>
+        <span class="hero-meta-value">Latitude 17°N in Thailand</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">BY</span>
+        <span class="hero-meta-value">跳格 OutBox</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-box"><span class="hero-scroll-text">SCROLL</span></div>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<div class="bridge bridge--hero"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ PHILOSOPHY ════════ -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-bg"></div>
+  <div class="container" data-anim>
+    <div class="philosophy-label">PHILOSOPHY</div>
+    <h2 class="philosophy-headline"><span>Inspired by</span><span>Conscious Living</span></h2>
+    <p class="philosophy-sub">Beyond the Expected</p>
+    <p class="philosophy-sub">Curated for Curious Souls</p>
+    <div class="philosophy-cn"><p>植根于可持续的生活意识，与不可预测的创造者同行</p></div>
+  </div>
+</section>
+
+<div class="bridge bridge--up"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ POEM ════════ -->
+<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ ORGANIC PARALLAX PANELS ════════ -->
+<div class="parallax-stack">
+  <div class="parallax-panel" data-parallax>
+    <div class="parallax-blob"></div>
+    <div class="parallax-panel-top"></div>
+    <div class="parallax-inner">
+      <div>
+        <div class="parallax-num">01</div>
+        <div class="parallax-num-label">THE UNPREDICTABLE EVERYTHING</div>
+        <div class="parallax-title">The Unpredictable Everything</div>
+        <div class="parallax-title-cn">不可预测的一切</div>
+      </div>
+      <div>
+        <p class="parallax-text">Every leaf is different. Hand-dyed and pressed from natural teak leaves, the colour and texture of every finished product is unpredictable — and therefore irreplaceable.</p>
+        <p class="parallax-text">Like the nomadic path of every creator, nothing worth making comes with a formula. The beauty is in the accident, the imperfection, the unrepeatable moment.</p>
+        <p class="parallax-text-cn">每一片叶子都不同。纯天然的叶子经过手工染色与压制，最终的每一个产品颜色都不可预测，也因此不可替代。和创造者的游牧旅途一样，所有值得做的事都没有参考答案。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="parallax-panel" data-parallax>
+    <div class="parallax-blob"></div>
+    <div class="parallax-panel-top"></div>
+    <div class="parallax-inner">
+      <div>
+        <div class="parallax-num">02</div>
+        <div class="parallax-num-label">A SUSTAINABLE WAY OF LIVING</div>
+        <div class="parallax-title">A Sustainable Way of Living</div>
+        <div class="parallax-title-cn">可持续的生活方式</div>
+      </div>
+      <div>
+        <p class="parallax-text">Every LeaveBox product is made from pure natural materials. A leaf on a tree never burns out — it simply receives sunlight, catches rain, and slowly becomes its own shape.</p>
+        <p class="parallax-text">Creators are a niche tribe: they build sustainable, socially valuable things, and they need a sustainable self to match. This is not luxury — it's alignment.</p>
+        <p class="parallax-text-cn">LeaveBox 每一件产品都由纯天然材料制作。一片叶子长在树上的时候不会焦虑，它接受阳光、承接雨水，然后慢慢变成自己的形状。创造者是一波小众的人，他们做可持续的、对社会有价值的事情，同样也需要一个可持续的自我。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="parallax-panel" data-parallax>
+    <div class="parallax-blob"></div>
+    <div class="parallax-panel-top"></div>
+    <div class="parallax-inner">
+      <div>
+        <div class="parallax-num">03</div>
+        <div class="parallax-num-label">ALL THE WAY TO THE SEA</div>
+        <div class="parallax-title">All the Way to the Sea</div>
+        <div class="parallax-title-cn">一直游牧到海洋</div>
+      </div>
+      <div>
+        <p class="parallax-text">Fold your hard-earned cards into a sail and let the wind carry you toward an ever-freer sea. Creators are perpetual nomads — from one venture to the next, one city to another.</p>
+        <p class="parallax-text">The ground keeps changing, but the bearing is always further. When nomadic civilisation turned toward the ocean, it was the sea that forged the bravest founders.</p>
+        <p class="parallax-text-cn">把挣来的名片折进风帆，鼓鼓的帆盛满风，游向越来越自由的大海。创造者一直在游牧和探索，从一个项目到下一个项目，从一座城市到另一座城市。脚下的路换了很多次，但方向始终是往更远的地方去。当游牧文明走向海洋文明，正是海洋催生出了一批最勇敢的创业者。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL IMAGE -->
+<div class="full-image" data-img-parallax>
+  <img src="/6be7be48264528fa96cb05e2f26a2302.jpg" alt="Teak blue leaf texture" />
+  <div class="full-image-cap">TEAK BLUE — NO PANTONE</div>
+</div>
+
+<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ PRODUCTS ════════ -->
+<section class="products" id="products">
+  <div class="container">
+    <div data-anim>
+      <div class="section-label" style="text-align:center">PRODUCTS</div>
+      <h2 class="section-title" style="text-align:center">Product<br>Set</h2>
+      <p class="section-title-cn" style="text-align:center">产品集</p>
+    </div>
+    <div class="product-grid" data-anim="stagger">
+      <div class="product-card" data-cursor="View details">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="8" y="10" width="32" height="22" rx="3"/><circle cx="24" cy="21" r="4"/><line x1="8" y1="36" x2="40" y2="36"/><line x1="14" y1="40" x2="34" y2="40"/></svg>
+        </div>
+        <div class="product-name">Luggage Tag</div>
+        <div class="product-name-cn">行李牌</div>
+        <p class="product-desc">Every departure is a new beginning — live like a nomad.</p>
+        <p class="product-desc-cn">每次出发都是新的开始，要像游牧民族一样去生活。</p>
+      </div>
+      <div class="product-card" data-cursor="View details">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="8" y="6" width="32" height="36" rx="3"/><line x1="14" y1="14" x2="34" y2="14"/><line x1="14" y1="20" x2="28" y2="20"/><line x1="14" y1="26" x2="30" y2="26"/></svg>
+        </div>
+        <div class="product-name">Card Holder</div>
+        <div class="product-name-cn">卡包</div>
+        <p class="product-desc">Borders are fiction — find your pass to cross them.</p>
+        <p class="product-desc-cn">边界是虚构的，找到跨越它的通行证。</p>
+      </div>
+      <div class="product-card" data-cursor="View details">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="6" y="12" width="36" height="24" rx="4"/><line x1="6" y1="20" x2="42" y2="20"/><rect x="10" y="28" width="12" height="4" rx="1"/></svg>
+        </div>
+        <div class="product-name">Wallet</div>
+        <div class="product-name-cn">钱包</div>
+        <p class="product-desc">On this unpredictable voyage, may the wind fill your sails.</p>
+        <p class="product-desc-cn">不可预测的旅途里，祝我们都风生水起。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--to-surface"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- PALETTE -->
+<section class="palette">
+  <div class="container" data-anim>
+    <div class="section-label" style="text-align:center">PALETTE</div>
+    <h2 class="section-title" style="text-align:center">Three<br>Colours</h2>
+    <p class="section-title-cn" style="text-align:center">三种叶子的颜色</p>
+    <div class="palette-row">
+      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#0E7FA8,#085E80)"></div><div class="palette-name">Teak Blue</div><div class="palette-name-cn">柚木蓝</div><div class="palette-tag">SIGNATURE</div></div>
+      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#4a7c4a,#2d5a2d)"></div><div class="palette-name">Natural Green</div><div class="palette-name-cn">自然绿</div></div>
+      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#2a8c7a,#1a6b5a)"></div><div class="palette-name">Turkish Green</div><div class="palette-name-cn">土耳其绿</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--to-dark"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ MATERIAL ════════ -->
+<section class="dark-section" id="material">
+  <div class="dark-glow dark-glow--1"></div>
+  <div class="dark-glow dark-glow--2"></div>
+  <div class="container">
+    <div class="dark-header" data-anim>
+      <div class="dark-label">LEAF LEATHER · PATENTED</div>
+      <h2 class="dark-title">Leaf<br>Leather</h2>
+      <div class="dark-title-cn">树叶皮革</div>
+      <div class="dark-inv">MR.LEAFLEATHER® THAILAND</div>
+    </div>
+    <div class="dark-grid">
+      <div data-anim>
+        <p class="dark-text">Born from the teak tree — king of the tropical forests near latitude 17°N — whose enormous, resilient leaves once roofed tribal dwellings.</p>
+        <p class="dark-text">LeaveBox partners with LEAFLEATHER. The bio-material is developed by Mr.LEAFLEATHER® Thailand, applying architectural structural logic to transform natural teak leaves into a high-performance sustainable material.</p>
+        <p class="dark-text">Fully waterproof, remarkably durable, and cleanable with nothing more than a damp cloth.</p>
+        <p class="dark-text-cn">柚木，生长于北纬17度一带热带地区的树中之王，硕大坚韧的叶片曾被用作部落建筑的屋顶材料。</p>
+        <p class="dark-text-cn">本产品与LEAFLEATHER合作，所使用的生物材料均由 Mr.LEAFLEATHER® Thailand 研发，依托建筑学结构逻辑，将天然柚木叶转化为高性能可持续材料。100% 防水，坚韧程度媲美动物皮革，湿布擦拭即可去除污渍。</p>
+      </div>
+      <div class="specs-grid" data-anim="stagger">
+        <div class="spec"><div class="spec-label">Origin</div><div class="spec-val">Latitude 17°N, Thailand</div><div class="spec-val-cn">北纬17度 · 泰国</div></div>
+        <div class="spec"><div class="spec-label">Patent</div><div class="spec-val">Mr.LEAFLEATHER®</div><div class="spec-val-cn">专利生物材料技术</div></div>
+        <div class="spec"><div class="spec-label">Material</div><div class="spec-val">Pure Natural Teak Leaf</div><div class="spec-val-cn">纯天然柚木叶</div></div>
+        <div class="spec"><div class="spec-label">Uniqueness</div><div class="spec-val">Every Piece Is One of a Kind</div><div class="spec-val-cn">每件产品纹理独一无二</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--from-dark"></div>
+
+<!-- CRAFT IMAGES -->
+<div class="img-pair" data-img-parallax>
+  <img src="/6be7be48264528fa96cb05e2f26a2302.jpg" alt="Leaf leather texture" />
+  <img src="/6be7be48264528fa96cb05e2f26a2302.jpg" alt="Leaf leather detail" style="object-position:right center" />
+</div>
+
+<div class="bridge bridge--to-surface"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- POEM -->
+<section class="poem" id="story">
+  <div class="container">
+    <div class="poem-block" data-anim>
+      <p class="poem-en">The veins of a leaf trace across its surface,<br>unfolding into a boundless plain.<br>I'll tuck each card I've earned<br>into these small boxes,<br>and the boxes, swollen with wind,<br>will wander all the way to the sea.</p>
+      <p class="poem-cn">树叶的经络游走在叶面，<br>舒展成无垠旷野。<br>我会把一张张自己挣来的名片<br>放进这些小小的 box 里，<br>装着战利品的box，会盛满风，一直游牧到海洋。</p>
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- NOTES -->
+<section class="notes">
+  <div class="container" data-anim>
+    <div class="section-label" style="text-align:center">SHOPPING NOTES</div>
+    <div class="notes-grid">
+      <div class="note-card"><div class="note-title">About the Product</div><div class="note-title-cn">关于产品</div><p class="note-text">No two teak leaves are alike; every product is one of a kind. Some carry the trace of a branch, others a richer vein texture. The actual item received shall prevail.</p><p class="note-text-cn">世界上没有两片完全相同的柚木叶，每一件产品都独一无二。有些保留了树干的痕迹，有些拥有更丰富的叶脉纹理，请以收到实物为准。</p></div>
+      <div class="note-card"><div class="note-title">Colour Variance</div><div class="note-title-cn">关于色差</div><p class="note-text">All photos are shot from the real item with minimal brightness adjustment. Slight colour differences may occur due to lighting and screen settings.</p><p class="note-text-cn">产品图为 100% 实物拍摄，仅做亮度微调。因拍摄光线与显示器差异，可能存在轻微色差。</p></div>
+      <div class="note-card"><div class="note-title">Care &amp; Cleaning</div><div class="note-title-cn">关于清洗</div><p class="note-text">Leaf Leather is 100% waterproof with durability comparable to animal leather. Simply wipe with a damp cloth. Sizes may vary ±1–2 cm due to handmade measurement.</p><p class="note-text-cn">树叶皮革 100% 防水，坚韧程度媲美动物皮革。湿布擦拭即可去除污渍。尺寸因手工测量可能有 1-2cm 误差。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE: notes → closing (closing now BELOW notes) -->
+<div class="bridge bridge--up"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
+<!-- ════════ CLOSING ════════ -->
+<section class="closing">
+  <div class="closing-glow"></div>
+  <div class="container" data-anim>
+    <div class="closing-eyebrow">LEAVEBOX</div>
+    <h2 class="closing-title"><span>Inspired by</span><span>Conscious Living</span></h2>
+    <div class="closing-cn"><p>植根于可持续的生活意识，与不可预测的创造者同行</p></div>
+    <div class="closing-divider"></div>
+    <p class="closing-quote">Beyond the Expected · Curated for Curious Souls</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="footer-logo">LEAVE<em>BOX</em></div>
+  <div class="footer-sl">Wander Leaf, Wonder Life.</div>
+  <div class="footer-cn">一叶游牧，栖遇万象</div>
+  <div class="footer-links"><a href="#">Instagram</a><a href="#">WeChat</a><a href="#">Contact</a></div>
+  <div class="footer-copy">A sub-brand of 跳格 OutBox</div>
+</footer>
+
+<script>
+  import '../scripts/main.js';
+</script>
+</body>
+</html>
