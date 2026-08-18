@@ -1,0 +1,152 @@
+---
+import '../styles/global.css';
+import products from '../data/products.json';
+import journal from '../data/journal.json';
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio | LeaveBox</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+<header class="header on-light" id="header">
+  <div class="header-inner">
+    <a href="/" class="header-logo">LEAVE<em>BOX</em></a>
+    <nav class="header-nav"><a href="/">Site</a></nav>
+  </div>
+</header>
+<main class="admin">
+  <div class="section-label">STUDIO · 简易后台</div>
+  <h1>上传图片、改叙事</h1>
+  <p class="shop-card-blurb" style="padding-left:0;max-width:64rem">这个后台会把改动提交到 GitHub 仓库，Vercel 自动重新发布。第一次需要填一个 GitHub Token（只给 leave-box 仓库 Contents 权限）。密码默认 <code>leavebox</code>。</p>
+
+  <div class="admin-card" id="gate">
+    <label>密码</label>
+    <input id="pw" type="password" />
+    <button class="btn btn--primary" id="unlock" type="button">进入</button>
+  </div>
+
+  <div id="studio" hidden>
+    <div class="admin-card">
+      <label>GitHub Personal Access Token</label>
+      <input id="pat" type="password" placeholder="ghp_..." />
+      <p class="shop-card-blurb" style="padding-left:0">在 GitHub → Settings → Developer settings → Fine-grained token，仓库选 leave-box，权限 Contents: Read and write。</p>
+    </div>
+
+    <div class="admin-card">
+      <h3>上传图片</h3>
+      <label>保存路径（仓库内）</label>
+      <input id="imgPath" value="public/images/uploads/new.jpg" />
+      <input id="imgFile" type="file" accept="image/*" />
+      <button class="btn btn--primary" id="uploadBtn" type="button">上传并提交</button>
+      <p id="uploadMsg"></p>
+    </div>
+
+    <div class="admin-card">
+      <h3>写一篇叙事（追加到 journal.json）</h3>
+      <div class="admin-row">
+        <div><label>标题</label><input id="jTitle" /></div>
+        <div><label>英文标题</label><input id="jTitleEn" /></div>
+      </div>
+      <label>封面图路径，例如 /images/uploads/new.jpg</label>
+      <input id="jCover" value="/images/uploads/new.jpg" />
+      <label>摘要</label>
+      <input id="jExcerpt" />
+      <label>正文</label>
+      <textarea id="jBody"></textarea>
+      <button class="btn btn--primary" id="saveJournal" type="button">追加并提交</button>
+      <p id="journalMsg"></p>
+    </div>
+
+    <div class="admin-card">
+      <h3>当前内容（只读）</h3>
+      <p><strong>产品</strong> {products.length} 件 · <strong>叙事</strong> {journal.length} 篇</p>
+      <ul>
+        {products.map((p) => <li>{p.nameCn} — {p.price}</li>)}
+        {journal.map((j) => <li>{j.title}</li>)}
+      </ul>
+    </div>
+  </div>
+</main>
+<script>
+  const REPO = 'ronanttl2005-max/leave-box';
+  const BRANCH = 'main';
+  const gate = document.getElementById('gate');
+  const studio = document.getElementById('studio');
+  document.getElementById('unlock')?.addEventListener('click', () => {
+    const pw = document.getElementById('pw').value;
+    if (pw !== 'leavebox') { alert('密码不对'); return; }
+    gate.hidden = true;
+    studio.hidden = false;
+    const saved = sessionStorage.getItem('lb-pat');
+    if (saved) document.getElementById('pat').value = saved;
+  });
+
+  function pat() {
+    const v = document.getElementById('pat').value.trim();
+    sessionStorage.setItem('lb-pat', v);
+    return v;
+  }
+
+  async function githubGet(path) {
+    const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + path + '?ref=' + BRANCH, {
+      headers: { Authorization: 'Bearer ' + pat(), Accept: 'application/vnd.github+json' }
+    });
+    if (!r.ok) throw new Error(await r.text());
+    return r.json();
+  }
+
+  async function githubPut(path, contentB64, message, sha) {
+    const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + path, {
+      method: 'PUT',
+      headers: { Authorization: 'Bearer ' + pat(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, content: contentB64, branch: BRANCH, sha })
+    });
+    if (!r.ok) throw new Error(await r.text());
+    return r.json();
+  }
+
+  function toB64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  document.getElementById('uploadBtn')?.addEventListener('click', async () => {
+    const msg = document.getElementById('uploadMsg');
+    try {
+      const file = document.getElementById('imgFile').files[0];
+      const path = document.getElementById('imgPath').value.trim();
+      if (!file || !path) throw new Error('选图片并填写路径');
+      const buf = await file.arrayBuffer();
+      const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
+      let sha;
+      try { sha = (await githubGet(path)).sha; } catch {}
+      await githubPut(path, b64, 'studio: upload ' + path, sha);
+      msg.textContent = '已上传。网站大约 1–2 分钟后更新。公开地址：/' + path.replace(/^public/, '');
+    } catch (e) { msg.textContent = String(e.message || e); }
+  });
+
+  document.getElementById('saveJournal')?.addEventListener('click', async () => {
+    const msg = document.getElementById('journalMsg');
+    try {
+      const file = await githubGet('src/data/journal.json');
+      const json = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, '')))));
+      const slug = document.getElementById('jTitleEn').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || ('entry-' + Date.now());
+      json.unshift({
+        slug,
+        title: document.getElementById('jTitle').value.trim(),
+        titleEn: document.getElementById('jTitleEn').value.trim(),
+        date: new Date().toISOString().slice(0, 10),
+        cover: document.getElementById('jCover').value.trim(),
+        excerpt: document.getElementById('jExcerpt').value.trim(),
+        body: document.getElementById('jBody').value.trim()
+      });
+      await githubPut('src/data/journal.json', toB64(JSON.stringify(json, null, 2) + '\n'), 'studio: add journal ' + slug, file.sha);
+      msg.textContent = '已提交。发布后出现在 /journal/' + slug;
+    } catch (e) { msg.textContent = String(e.message || e); }
+  });
+</script>
+</body>
+</html>

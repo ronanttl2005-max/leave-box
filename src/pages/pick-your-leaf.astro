@@ -1,224 +1,148 @@
 ---
 import '../styles/global.css';
+import leaves from '../data/leaves.json';
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pick Your Leaf — Coming Soon | LeaveBox</title>
-<meta name="description" content="No two teak leaves are alike. Soon you'll be able to pick the one that becomes yours. 每一片叶子都独一无二，很快你可以亲手挑选属于你的那片。" />
-<link
-  href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Bebas+Neue&family=Azeret+Mono:wght@400;500&display=swap"
-  rel="stylesheet"
-/>
+<title>Pick Your Leaf — 认领你的叶子 | LeaveBox</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Bebas+Neue&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
-
 <div class="cursor" id="cursor"><span id="cursorText"></span></div>
-
 <header class="header" id="header">
   <div class="header-inner">
     <a href="/" class="header-logo">LEAVE<em>BOX</em></a>
     <nav class="header-nav">
-      <a href="/#philosophy">Philosophy</a>
-      <a href="/#story">Story</a>
-      <a href="/#material">Material</a>
-      <a href="/#products">Products</a>
+      <a href="/#products">Shop</a>
       <a href="/pick-your-leaf" class="nav-pyl">Pick Your Leaf</a>
+      <a href="/journal">Journal</a>
+      <a href="/#material">Material</a>
     </nav>
-    <a href="/" class="btn btn--header">
-      Back Home
-      <span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-    </a>
+    <a href="/" class="btn btn--header">Home<span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
   </div>
 </header>
 
-<!-- ════════ HERO ════════ -->
 <section class="hero pyl-hero" id="hero">
   <div class="hero-bg"></div>
   <div class="hero-ov"></div>
   <div class="hero-glow"></div>
   <div class="hero-content" data-anim>
-    <div class="pyl-badge">COMING SOON · 敬请期待</div>
+    <div class="pyl-badge">LIVE ARCHIVE · 叶子档案已开放</div>
     <h1 class="hero-brand pyl-title">PICK YOUR <span>LEAF</span></h1>
-    <p class="hero-slogan">No two leaves are alike. One of them is yours.</p>
-    <p class="hero-slogan-cn">选一片属于你的叶子</p>
-    <div class="hero-meta">
-      <div class="hero-meta-item">
-        <span class="hero-meta-label">EVERY LEAF</span>
-        <span class="hero-meta-value">One of a Kind</span>
-      </div>
-      <div class="hero-meta-item">
-        <span class="hero-meta-label">EVERY PIECE</span>
-        <span class="hero-meta-value">Chosen by You</span>
-      </div>
-      <div class="hero-meta-item">
-        <span class="hero-meta-label">STATUS</span>
-        <span class="hero-meta-value">In the Making</span>
-      </div>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <div class="hero-scroll-box"><span class="hero-scroll-text">SCROLL</span></div>
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <p class="hero-slogan">Every leaf grows only once. One of them is yours.</p>
+    <p class="hero-slogan-cn">每一片叶子，只长一次。选中它，它就成为你的。</p>
   </div>
 </section>
 
-<div class="bridge bridge--hero"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ CONCEPT ════════ -->
-<section class="philosophy">
-  <div class="philosophy-bg"></div>
-  <div class="container" data-anim>
-    <div class="philosophy-label">THE IDEA · 概念</div>
-    <h2 class="philosophy-headline"><span>Your Leaf</span><span>Chooses You Back</span></h2>
-    <p class="philosophy-sub">Every vein is a fingerprint</p>
-    <div class="philosophy-cn">
-      <p>每一片柚木叶的叶脉走向、枝干痕迹和染色深浅，都由那棵树、那年的雨水决定——世界上不存在第二片相同的叶子。</p>
-      <p>所以我们决定把挑选权交给你：不是从货架上拿走一件产品，而是在叶子成为产品之前，亲手选中属于你的那一片。</p>
-    </div>
-  </div>
-</section>
-
-<div class="bridge bridge--to-surface"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ SPECIMENS ════════ -->
-<section class="pyl-specimens">
-  <div class="container" data-anim>
+<section class="pyl-specimens" style="padding-top:8rem">
+  <div class="container">
     <div class="section-label" style="text-align:center">LEAF ARCHIVE · 叶子档案</div>
-    <p class="pyl-specimens-note">第一批叶子正在逐片拍摄、编号、建档。其中一片，会留给你。</p>
-    <div class="pyl-strip" data-anim="stagger">
-      <div class="pyl-leaf" data-cursor="Unique veins">
-        <div class="pyl-leaf-img" style="filter:hue-rotate(0deg) saturate(1.1)"></div>
-        <div class="pyl-leaf-id">LB-0117 · TEAK BLUE</div>
-      </div>
-      <div class="pyl-leaf" data-cursor="Unique veins">
-        <div class="pyl-leaf-img" style="filter:hue-rotate(140deg) saturate(.9);background-position:20% 60%"></div>
-        <div class="pyl-leaf-id">LB-0205 · NATURAL GREEN</div>
-      </div>
-      <div class="pyl-leaf" data-cursor="Unique veins">
-        <div class="pyl-leaf-img" style="filter:hue-rotate(170deg) saturate(.8);background-position:70% 30%"></div>
-        <div class="pyl-leaf-id">LB-0342 · TURKISH GREEN</div>
-      </div>
-      <div class="pyl-leaf" data-cursor="Unique veins">
-        <div class="pyl-leaf-img" style="filter:hue-rotate(310deg) saturate(1.2);background-position:40% 80%"></div>
-        <div class="pyl-leaf-id">LB-0428 · RED</div>
-      </div>
-      <div class="pyl-leaf pyl-leaf--yours" data-cursor="Waiting for you">
-        <div class="pyl-leaf-img pyl-leaf-img--empty"></div>
-        <div class="pyl-leaf-id">LB-???? · YOURS 留给你</div>
-      </div>
+    <p class="pyl-specimens-note">点开一片叶子看叶脉。认领后我们会通过小红书私信联系你，把它做成你的物件。售出即下架。</p>
+    <div class="leaf-grid" id="leafGrid">
+      {leaves.map((leaf) => (
+        <button class:list={['leaf-card', leaf.status === 'claimed' && 'is-claimed']} type="button" data-leaf={leaf.id} disabled={leaf.status === 'claimed'}>
+          <img src={leaf.image} alt={leaf.id} />
+          <div class="leaf-card-cap">
+            <div class="leaf-card-id">{leaf.id}</div>
+            <div class="leaf-card-color">{leaf.colorCn} · {leaf.color}</div>
+          </div>
+        </button>
+      ))}
     </div>
+    <button class="leaf-surprise" id="surprise" type="button">RANDOM LEAF · 随机给我一片</button>
   </div>
 </section>
 
-<div class="bridge bridge--up"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ HOW IT WILL WORK ════════ -->
 <section class="notes pyl-steps">
   <div class="container" data-anim>
-    <div class="section-label" style="text-align:center">HOW IT WILL WORK · 未来的玩法</div>
+    <div class="section-label" style="text-align:center">HOW IT WORKS</div>
     <div class="notes-grid">
-      <div class="note-card">
-        <div class="pyl-step-num">01</div>
-        <div class="note-title">Browse the Archive</div>
-        <div class="note-title-cn">翻阅叶子档案</div>
-        <p class="note-text">Every leaf is photographed and numbered — real veins, real branch traces, real colour.</p>
-        <p class="note-text-cn">每一片叶子实拍建档：真实的叶脉、枝痕与染色，一片一个编号。</p>
-      </div>
-      <div class="note-card">
-        <div class="pyl-step-num">02</div>
-        <div class="note-title">Pick Your Leaf</div>
-        <div class="note-title-cn">选中你的那片</div>
-        <p class="note-text">Zoom into the veins, follow the branch trace, and claim the one that speaks to you.</p>
-        <p class="note-text-cn">放大看叶脉的走向，选中那片让你多看了一眼的叶子——它就是你的了。</p>
-      </div>
-      <div class="note-card">
-        <div class="pyl-step-num">03</div>
-        <div class="note-title">We Press It Into Yours</div>
-        <div class="note-title-cn">压制成你的物件</div>
-        <p class="note-text">Your leaf becomes your card holder or wallet — with its number, one of one, forever.</p>
-        <p class="note-text-cn">你的叶子被压制成你的卡包或钱包，带着它的编号出厂，全世界仅此一件。</p>
-      </div>
+      <div class="note-card"><div class="pyl-step-num">01</div><div class="note-title">Browse</div><div class="note-title-cn">翻档案</div><p class="note-text-cn">每一片叶子实拍编号。叶脉、枝痕、颜色都不一样。</p></div>
+      <div class="note-card"><div class="pyl-step-num">02</div><div class="note-title">Claim</div><div class="note-title-cn">认领</div><p class="note-text-cn">点中那片让你多看一眼的叶子。先到先得。</p></div>
+      <div class="note-card"><div class="pyl-step-num">03</div><div class="note-title">We make it yours</div><div class="note-title-cn">压制成你的物件</div><p class="note-text-cn">做成卡包或小包，带着这个编号出厂。全世界仅此一件。</p></div>
     </div>
   </div>
 </section>
 
-<div class="bridge bridge--up"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ CLOSING / STAY TUNED ════════ -->
-<section class="closing">
-  <div class="closing-glow"></div>
-  <div class="container" data-anim>
-    <div class="closing-eyebrow">STAY TUNED · 敬请期待</div>
-    <h2 class="closing-title"><span>The Leaves Are</span><span>On Their Way</span></h2>
-    <div class="closing-cn"><p>叶子们正在被逐片建档。玩法上线前，先来小红书看看它们的样子。</p></div>
-    <div class="closing-divider"></div>
-    <p class="closing-quote">Follow on Xiaohongshu · 小红书搜索</p>
-    <div class="pyl-follow" data-cursor="See you there">
-      <span class="pyl-follow-name">LeaveBox RoamLab</span>
-    </div>
-    <p class="closing-quote-cn">第一批「选叶」名额将从小红书粉丝中开放，别错过你的那片叶子。</p>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer class="footer">
-  <div class="footer-glow"></div>
   <div class="footer-logo">LEAVE<em>BOX</em></div>
-  <div class="footer-sl">Wander Leaf, Wonder Life.</div>
-  <div class="footer-cn">一叶游牧，栖遇万象</div>
-  <div class="footer-links"><a href="#">Xiaohongshu</a><a href="#">Instagram</a><a href="#">WeChat</a></div>
-  <div class="footer-copy">A sub-brand of 跳格 OutBox</div>
+  <div class="footer-sl">Every leaf grows only once.</div>
+  <div class="footer-links"><a href="/">Home</a><a href="/journal">Journal</a><a href="/#products">Shop</a></div>
 </footer>
 
+<div class="leaf-modal" id="leafModal" hidden>
+  <div class="leaf-modal-box">
+    <div class="leaf-modal-img"><img id="mImg" alt="" /></div>
+    <div class="leaf-modal-body">
+      <h3 id="mId"></h3>
+      <div class="cn" id="mNote"></div>
+      <p class="cn" id="mColor"></p>
+      <div class="leaf-modal-actions">
+        <button class="btn btn--primary" id="claimBtn" type="button">认领这片叶子<span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+      </div>
+      <p class="cn" id="claimHint" style="margin-top:1.6rem;color:var(--ink-50)">认领后请到小红书搜索 LeaveBox RoamLab 私信编号，我们会和你确认做成哪件物件。</p>
+      <button class="leaf-close" id="closeModal" type="button">CLOSE</button>
+    </div>
+  </div>
+</div>
+
 <style>
-/* Page-scoped styles: reuse the global design system, only add what this page needs */
-.pyl-badge{
-  display:inline-block;font-family:var(--mono);font-size:1rem;letter-spacing:.35rem;
-  color:var(--blue-l);border:1px solid rgba(78,193,226,.3);border-radius:10rem;
-  padding:.7rem 1.8rem;margin-bottom:2.4rem;background:rgba(78,193,226,.06);
-}
+.pyl-badge{display:inline-block;font-family:var(--mono);font-size:1rem;letter-spacing:.35rem;color:var(--blue-l);border:1px solid rgba(78,193,226,.3);border-radius:10rem;padding:.7rem 1.8rem;margin-bottom:2.4rem;background:rgba(78,193,226,.06)}
 .pyl-title{letter-spacing:.14em}
 .pyl-specimens{background:var(--surface);padding:10rem 0}
-.pyl-specimens-note{
-  font-family:var(--cn);font-size:1.4rem;font-weight:300;color:var(--ink-60);
-  text-align:center;margin:1rem auto 5rem;max-width:44rem;line-height:2;
-}
-.pyl-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;max-width:100rem;margin:0 auto}
-@media(max-width:680px){.pyl-strip{grid-template-columns:repeat(2,1fr)}.pyl-leaf--yours{grid-column:span 2}}
-.pyl-leaf{text-align:center}
-.pyl-leaf-img{
-  height:16rem;border-radius:1rem;background-image:var(--leaf);background-size:cover;background-position:center;
-  margin-bottom:1.2rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease);
-}
-.pyl-leaf:hover .pyl-leaf-img{transform:translateY(-.5rem);box-shadow:0 2rem 4rem rgba(14,127,168,.15)}
-.pyl-leaf-img--empty{
-  background-image:none;background:transparent;
-  border:1px dashed var(--ink-20);
-  display:flex;align-items:center;justify-content:center;
-  position:relative;
-}
-.pyl-leaf-img--empty::after{
-  content:'?';font-family:var(--mono);font-size:3rem;color:var(--blue);opacity:.35;
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-}
-.pyl-leaf-id{font-family:var(--mono);font-size:.9rem;letter-spacing:.12rem;color:var(--ink-40)}
-.pyl-leaf--yours .pyl-leaf-id{color:var(--blue)}
+.pyl-specimens-note{font-family:var(--cn);font-size:1.4rem;font-weight:300;color:var(--ink-60);text-align:center;margin:1rem auto 5rem;max-width:48rem;line-height:2}
 .pyl-step-num{font-family:var(--mono);font-size:2.4rem;color:var(--blue);opacity:.25;margin-bottom:1.2rem}
-.pyl-follow{
-  display:inline-block;margin:2.4rem auto 1.6rem;padding:1.4rem 3.2rem;border-radius:10rem;
-  border:1px solid var(--ink-10);background:var(--surface);
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
-}
-.pyl-follow:hover{transform:translateY(-.3rem);box-shadow:0 1.5rem 3.5rem rgba(14,127,168,.12)}
-.pyl-follow-name{font-family:var(--sans);font-size:1.8rem;font-weight:500;letter-spacing:.05em;color:var(--blue)}
 </style>
 
 <script>
   import '../scripts/main.js';
+</script>
+<script define:vars={{ leaves }}>
+  const grid = document.getElementById('leafGrid');
+  const modal = document.getElementById('leafModal');
+  const mImg = document.getElementById('mImg');
+  const mId = document.getElementById('mId');
+  const mNote = document.getElementById('mNote');
+  const mColor = document.getElementById('mColor');
+  const claimBtn = document.getElementById('claimBtn');
+  const closeModal = document.getElementById('closeModal');
+  const claimed = new Set(JSON.parse(localStorage.getItem('lb-claimed') || '[]'));
+  let current = null;
+
+  function openLeaf(id) {
+    const leaf = leaves.find(l => l.id === id);
+    if (!leaf || leaf.status === 'claimed' || claimed.has(id)) return;
+    current = leaf;
+    mImg.src = leaf.image;
+    mId.textContent = leaf.id;
+    mNote.textContent = leaf.note;
+    mColor.textContent = leaf.colorCn + ' · ' + leaf.color;
+    modal.hidden = false;
+    modal.classList.add('open');
+  }
+  grid?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-leaf]');
+    if (btn) openLeaf(btn.dataset.leaf);
+  });
+  document.getElementById('surprise')?.addEventListener('click', () => {
+    const open = leaves.filter(l => l.status !== 'claimed' && !claimed.has(l.id));
+    if (!open.length) return;
+    openLeaf(open[Math.floor(Math.random() * open.length)].id);
+  });
+  closeModal?.addEventListener('click', () => { modal.classList.remove('open'); modal.hidden = true; });
+  modal?.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.remove('open'); modal.hidden = true; } });
+  claimBtn?.addEventListener('click', () => {
+    if (!current) return;
+    claimed.add(current.id);
+    localStorage.setItem('lb-claimed', JSON.stringify([...claimed]));
+    const card = grid.querySelector('[data-leaf="' + current.id + '"]');
+    if (card) { card.classList.add('is-claimed'); card.disabled = true; }
+    claimBtn.textContent = '已记下 ' + current.id + ' · 去小红书私信我们';
+  });
 </script>
 </body>
 </html>

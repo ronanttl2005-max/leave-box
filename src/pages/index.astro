@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import products from '../data/products.json';
+import journal from '../data/journal.json';
 ---
 
 <!DOCTYPE html>
@@ -32,16 +34,15 @@ import '../styles/global.css';
   <div class="header-inner">
     <a href="#" class="header-logo">LEAVE<em>BOX</em></a>
     <nav class="header-nav">
-      <a href="#philosophy">Philosophy</a>
-      <a href="#story">Story</a>
-      <a href="#material">Material</a>
-      <a href="#products">Products</a>
+      <a href="#products">Shop</a>
       <a href="/pick-your-leaf" class="nav-pyl">Pick Your Leaf</a>
+      <a href="/journal">Journal</a>
+      <a href="#material">Material</a>
     </nav>
-    <button class="btn btn--header">
-      Pre-Order
+    <a href="/pick-your-leaf" class="btn btn--header">
+      Claim a Leaf
       <span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-    </button>
+    </a>
   </div>
 </header>
 
@@ -52,13 +53,13 @@ import '../styles/global.css';
   <div class="hero-glow"></div>
   <div class="hero-content" data-anim>
     <h1 class="hero-brand">LEAVE<span>BOX</span></h1>
-    <p class="hero-slogan">Wander Leaf, Wonder Life.</p>
-    <p class="hero-slogan-cn">一叶游牧，栖遇万象</p>
+    <p class="hero-slogan">Every leaf grows only once.</p>
+    <p class="hero-slogan-cn">每一片叶子，只长一次</p>
     <div class="hero-btn-wrap">
-      <button class="btn btn--light" data-cursor="Explore collection" data-scroll="#philosophy">
-        Discover
+      <a href="/pick-your-leaf" class="btn btn--light" data-cursor="Pick your leaf">
+        Pick Your Leaf
         <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </button>
+      </a>
     </div>
     <div class="hero-meta">
       <div class="hero-meta-item">
@@ -168,12 +169,12 @@ import '../styles/global.css';
   <div class="container" data-anim>
     <div class="pyl-banner-inner">
       <div class="pyl-banner-text">
-        <div class="section-label">PICK YOUR LEAF · COMING SOON</div>
-        <h3 class="pyl-banner-title">No two leaves are alike.<br>Soon, you'll pick yours.</h3>
-        <p class="pyl-banner-cn">每一片叶子都独一无二。很快，你可以亲手挑选属于你的那片。</p>
+        <div class="section-label">PICK YOUR LEAF · LIVE</div>
+        <h3 class="pyl-banner-title">No two leaves are alike.<br>Pick the one that becomes yours.</h3>
+        <p class="pyl-banner-cn">每一片叶子都独一无二。现在就可以认领属于你的那片。</p>
       </div>
-      <a href="/pick-your-leaf" class="btn btn--primary pyl-banner-btn" data-cursor="Coming soon">
-        Pick Your Leaf
+      <a href="/pick-your-leaf" class="btn btn--primary pyl-banner-btn" data-cursor="Open the archive">
+        Open Archive
         <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
     </div>
@@ -186,38 +187,26 @@ import '../styles/global.css';
 <section class="products" id="products">
   <div class="container">
     <div data-anim>
-      <div class="section-label" style="text-align:center">PRODUCTS</div>
-      <h2 class="section-title" style="text-align:center">Product<br>Set</h2>
-      <p class="section-title-cn" style="text-align:center">产品集</p>
+      <div class="section-label" style="text-align:center">IN STOCK · 现货</div>
+      <h2 class="section-title" style="text-align:center">Two<br>Pieces</h2>
+      <p class="section-title-cn" style="text-align:center">目前只上这两件。每一件叶脉不同。</p>
     </div>
-    <div class="product-grid" data-anim="stagger">
-      <div class="product-card" data-cursor="View details">
-        <div class="product-icon">
-          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="8" y="10" width="32" height="22" rx="3"/><circle cx="24" cy="21" r="4"/><line x1="8" y1="36" x2="40" y2="36"/><line x1="14" y1="40" x2="34" y2="40"/></svg>
-        </div>
-        <div class="product-name">Luggage Tag</div>
-        <div class="product-name-cn">行李牌</div>
-        <p class="product-desc">Every departure is a new beginning — live like a nomad.</p>
-        <p class="product-desc-cn">每次出发都是新的开始，要像游牧民族一样去生活。</p>
-      </div>
-      <div class="product-card" data-cursor="View details">
-        <div class="product-icon">
-          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="8" y="6" width="32" height="36" rx="3"/><line x1="14" y1="14" x2="34" y2="14"/><line x1="14" y1="20" x2="28" y2="20"/><line x1="14" y1="26" x2="30" y2="26"/></svg>
-        </div>
-        <div class="product-name">Card Holder</div>
-        <div class="product-name-cn">卡包</div>
-        <p class="product-desc">Borders are fiction — find your pass to cross them.</p>
-        <p class="product-desc-cn">边界是虚构的，找到跨越它的通行证。</p>
-      </div>
-      <div class="product-card" data-cursor="View details">
-        <div class="product-icon">
-          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="var(--blue)" stroke-width="1.2" stroke-linecap="round"><rect x="6" y="12" width="36" height="24" rx="4"/><line x1="6" y1="20" x2="42" y2="20"/><rect x="10" y="28" width="12" height="4" rx="1"/></svg>
-        </div>
-        <div class="product-name">Wallet</div>
-        <div class="product-name-cn">钱包</div>
-        <p class="product-desc">On this unpredictable voyage, may the wind fill your sails.</p>
-        <p class="product-desc-cn">不可预测的旅途里，祝我们都风生水起。</p>
-      </div>
+    <div class="shop-grid" data-anim="stagger">
+      {products.map((p) => (
+        <a class="shop-card" href={`/product/${p.id}`} data-cursor="View">
+          <div class="shop-card-img">
+            <img src={p.image} alt={p.nameCn} />
+          </div>
+          <div class="shop-card-meta">
+            <div>
+              <div class="shop-card-name">{p.name}</div>
+              <div class="shop-card-name-cn">{p.nameCn}</div>
+            </div>
+            <div class="shop-card-price">{p.price}</div>
+          </div>
+          <p class="shop-card-blurb">{p.blurbCn}</p>
+        </a>
+      ))}
     </div>
   </div>
 </section>
@@ -293,6 +282,31 @@ import '../styles/global.css';
 
 <div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
 
+<!-- JOURNAL -->
+<section class="journal-home" id="journal">
+  <div class="container">
+    <div data-anim>
+      <div class="section-label" style="text-align:center">JOURNAL · 叙事</div>
+      <h2 class="section-title" style="text-align:center">Stories</h2>
+      <p class="section-title-cn" style="text-align:center">材料、叶子、创造者。从后台随时加新的一篇。</p>
+    </div>
+    <div class="journal-grid" data-anim="stagger">
+      {journal.map((j) => (
+        <a class="journal-card" href={`/journal/${j.slug}`} data-cursor="Read">
+          <div class="journal-card-img"><img src={j.cover} alt={j.title} /></div>
+          <div class="journal-card-body">
+            <div class="journal-card-date">{j.date} · {j.titleEn}</div>
+            <h3>{j.title}</h3>
+            <p>{j.excerpt}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+
 <!-- NOTES -->
 <section class="notes">
   <div class="container" data-anim>
@@ -313,10 +327,10 @@ import '../styles/global.css';
   <div class="closing-glow"></div>
   <div class="container" data-anim>
     <div class="closing-eyebrow">LEAVEBOX</div>
-    <h2 class="closing-title"><span>Inspired by</span><span>Conscious Living</span></h2>
-    <div class="closing-cn"><p>植根于可持续的生活意识，与不可预测的创造者同行</p></div>
+    <h2 class="closing-title"><span>Every Leaf</span><span>Grows Only Once</span></h2>
+    <div class="closing-cn"><p>每一片叶子，只长一次。选中它，它就成为你的。</p></div>
     <div class="closing-divider"></div>
-    <p class="closing-quote">Beyond the Expected · Curated for Curious Souls</p>
+    <p class="closing-quote">All worth making has no formula.</p>
   </div>
 </section>
 
@@ -324,9 +338,9 @@ import '../styles/global.css';
 <footer class="footer">
   <div class="footer-glow"></div>
   <div class="footer-logo">LEAVE<em>BOX</em></div>
-  <div class="footer-sl">Wander Leaf, Wonder Life.</div>
-  <div class="footer-cn">一叶游牧，栖遇万象</div>
-  <div class="footer-links"><a href="#">Xiaohongshu</a><a href="#">Instagram</a><a href="#">WeChat</a><a href="#">Contact</a></div>
+  <div class="footer-sl">Every leaf grows only once.</div>
+  <div class="footer-cn">每一片叶子，只长一次</div>
+  <div class="footer-links"><a href="/pick-your-leaf">Pick Your Leaf</a><a href="/journal">Journal</a><a href="#products">Shop</a><a href="/admin">Studio</a></div>
   <div class="footer-copy">A sub-brand of 跳格 OutBox</div>
 </footer>
 

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "compass-pouch",
+    "name": "Compass Multi-Card Pouch",
+    "nameCn": "多卡位指南针树叶小包",
+    "status": "available",
+    "price": "¥289",
+    "blurb": "A pocket atlas: cards, cash, and a compass — every vein one of one.",
+    "blurbCn": "卡、现金、指南针。叶脉全球仅此一件。",
+    "image": "/images/products/compass-front.jpg",
+    "images": [
+      "/images/products/compass-front.jpg",
+      "/images/products/compass-open-blue.jpg",
+      "/images/products/compass-open-green.jpg"
+    ]
+  },
+  {
+    "id": "waic-pouch",
+    "name": "WAIC Drift Pouch",
+    "nameCn": "WAIC 飘逸树叶小包",
+    "status": "available",
+    "price": "¥259",
+    "blurb": "The bag that drifted through WAIC. Waterproof leaf leather, made to be used.",
+    "blurbCn": "在 WAIC 飘过的那只。防水树叶皮革，拿来用的。",
+    "image": "/images/products/waic-window.jpg",
+    "images": [
+      "/images/products/waic-window.jpg",
+      "/images/products/waic-rooftop.jpg",
+      "/images/products/waic-event.jpg"
+    ]
+  }
+]

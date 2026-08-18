@@ -1,0 +1,13 @@
+[
+  { "id": "LB-0117", "color": "Teak Blue", "colorCn": "柚木蓝", "image": "/images/leaves/leaf-blue-1.jpg", "status": "open", "note": "中轴叶脉偏左，有一道浅枝痕。" },
+  { "id": "LB-0118", "color": "Teak Blue", "colorCn": "柚木蓝", "image": "/images/leaves/leaf-blue-2.jpg", "status": "open", "note": "纹理细密，适合做成卡包正面。" },
+  { "id": "LB-0205", "color": "Natural Green", "colorCn": "自然绿", "image": "/images/leaves/leaf-green-1.jpg", "status": "open", "note": "墨绿底，主脉几乎贯穿全叶。" },
+  { "id": "LB-0206", "color": "Natural Green", "colorCn": "自然绿", "image": "/images/leaves/leaf-green-2.jpg", "status": "claimed", "note": "已被认领。" },
+  { "id": "LB-0342", "color": "Turkish Green", "colorCn": "土耳其绿", "image": "/images/leaves/leaf-teal-1.jpg", "status": "open", "note": "青屿色，边缘有自然枯斑。" },
+  { "id": "LB-0343", "color": "Turkish Green", "colorCn": "土耳其绿", "image": "/images/leaves/leaf-teal-2.jpg", "status": "open", "note": "偏冷的青绿，适合手机壳。" },
+  { "id": "LB-0428", "color": "Red", "colorCn": "赤砂红", "image": "/images/leaves/leaf-red-1.jpg", "status": "open", "note": "赭红，叶尖颜色更深。" },
+  { "id": "LB-0429", "color": "Red", "colorCn": "赤砂红", "image": "/images/leaves/leaf-red-2.jpg", "status": "open", "note": "暖红，像秋天刚落下。" },
+  { "id": "LB-0501", "color": "Natural", "colorCn": "自然原色", "image": "/images/leaves/leaf-natural-1.jpg", "status": "open", "note": "未染色原叶，脉络最清楚。" },
+  { "id": "LB-0608", "color": "Amber", "colorCn": "琥珀", "image": "/images/leaves/leaf-amber-1.jpg", "status": "open", "note": "琥珀棕，适合秋冬。" },
+  { "id": "LB-0609", "color": "Amber", "colorCn": "琥珀", "image": "/images/leaves/leaf-amber-2.jpg", "status": "open", "note": "浅琥珀，带细碎叶脉分叉。" }
+]
