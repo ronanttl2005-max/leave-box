@@ -1,7 +1,7 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#FCF6EC;--surface:#F1E9DD;--elevated:#EFE9DF;
-  --ink:#2E2521;--ink-60:rgba(46,37,33,.6);--ink-40:rgba(46,37,33,.4);
+  --ink:#2E2521;--ink-60:rgba(46,37,33,.6);--ink-50:rgba(46,37,33,.5);--ink-40:rgba(46,37,33,.4);
   --ink-20:rgba(46,37,33,.2);--ink-10:rgba(46,37,33,.1);--ink-06:rgba(46,37,33,.06);
   --blue:#0E7FA8;--blue-d:#085E80;--blue-l:#4EC1E2;--blue-glow:rgba(14,127,168,.35);
   --green:#4a7c4a;--teal:#2a8c7a;
@@ -50,7 +50,7 @@ h2{font-size:5.6rem;letter-spacing:-.02em}
 .header.on-light .header-nav a{color:var(--ink)}
 
 /* ── BTN ── */
-.btn{appearance:none;border:none;cursor:pointer;font-family:var(--sans);font-size:1.2rem;font-weight:500;height:4rem;line-height:1;padding:1rem 6rem 1rem 2rem;border-radius:2rem;position:relative;text-align:left;display:inline-flex;align-items:center;transition:color .8s var(--ease);will-change:transform;user-select:none}
+.btn{appearance:none;border:none;cursor:pointer;text-decoration:none;font-family:var(--sans);font-size:1.2rem;font-weight:500;height:4rem;line-height:1;padding:1rem 6rem 1rem 2rem;border-radius:2rem;position:relative;text-align:left;display:inline-flex;align-items:center;transition:color .8s var(--ease);will-change:transform;user-select:none}
 @media(min-width:1280px){.btn{font-size:1.4rem}}
 .btn__icon{position:absolute;inset:2px;display:flex;align-items:center;justify-content:flex-end;padding:1.2rem;border-radius:inherit;overflow:hidden}
 .btn__icon::before{content:'';position:absolute;left:0;top:0;width:100%;height:100%;border-radius:2rem;z-index:-1;transform:translateX(100%) translateX(-3.8rem);transition:transform .9s var(--ease)}
@@ -361,6 +361,28 @@ h2{font-size:5.6rem;letter-spacing:-.02em}
 .bg-dot:hover{transform:scale(1.15)}
 .bg-dot.active{border-color:var(--ink)}
 .bg-dot[data-theme="dark"].active{border-color:var(--blue-l)}
+
+/* ── PICK YOUR LEAF — nav + home banner ── */
+.header-nav a.nav-pyl{opacity:1;color:var(--blue-l)}
+.header.on-light .header-nav a.nav-pyl{color:var(--blue)}
+.pyl-banner{background:var(--bg);padding:9rem 0}
+.pyl-banner-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:4rem;
+  background:var(--surface);border-radius:1rem;padding:4.5rem 5rem;
+  position:relative;overflow:hidden;
+}
+.pyl-banner-inner::before{
+  content:'';position:absolute;right:-6rem;top:-6rem;width:26rem;height:26rem;border-radius:50%;
+  background:radial-gradient(circle,var(--blue-glow),transparent 70%);opacity:.25;pointer-events:none;
+}
+.pyl-banner-title{font-size:2.8rem;font-weight:500;line-height:1.2;letter-spacing:-.02em;margin-bottom:1rem}
+@media(min-width:1280px){.pyl-banner-title{font-size:4rem}}
+.pyl-banner-cn{font-family:var(--cn);font-size:1.4rem;font-weight:300;color:var(--ink-60);line-height:1.9}
+.pyl-banner-btn{flex-shrink:0}
+@media(max-width:680px){
+  .pyl-banner{padding:6rem 0}
+  .pyl-banner-inner{flex-direction:column;align-items:flex-start;padding:3.5rem 2.5rem;gap:2.5rem}
+}
 
 /* ── RESPONSIVE ── */
 @media(max-width:680px){

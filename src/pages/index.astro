@@ -36,6 +36,7 @@ import '../styles/global.css';
       <a href="#story">Story</a>
       <a href="#material">Material</a>
       <a href="#products">Products</a>
+      <a href="/pick-your-leaf" class="nav-pyl">Pick Your Leaf</a>
     </nav>
     <button class="btn btn--header">
       Pre-Order
@@ -54,7 +55,7 @@ import '../styles/global.css';
     <p class="hero-slogan">Wander Leaf, Wonder Life.</p>
     <p class="hero-slogan-cn">一叶游牧，栖遇万象</p>
     <div class="hero-btn-wrap">
-      <button class="btn btn--light" data-cursor="Explore collection">
+      <button class="btn btn--light" data-cursor="Explore collection" data-scroll="#philosophy">
         Discover
         <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </button>
@@ -125,14 +126,14 @@ import '../styles/global.css';
     <div class="parallax-inner">
       <div>
         <div class="parallax-num">02</div>
-        <div class="parallax-num-label">A SUSTAINABLE WAY OF LIVING</div>
-        <div class="parallax-title">A Sustainable Way of Living</div>
-        <div class="parallax-title-cn">可持续的生活方式</div>
+        <div class="parallax-num-label">A LEAF'S SECOND LIFE</div>
+        <div class="parallax-title">A Leaf's Second Life</div>
+        <div class="parallax-title-cn">一片树叶的第二次生命</div>
       </div>
       <div>
-        <p class="parallax-text">Every LeaveBox product is made from pure natural materials. A leaf on a tree never burns out — it simply receives sunlight, catches rain, and slowly becomes its own shape.</p>
-        <p class="parallax-text">Creators are a niche tribe: they build sustainable, socially valuable things, and they need a sustainable self to match. This is not luxury — it's alignment.</p>
-        <p class="parallax-text-cn">LeaveBox 每一件产品都由纯天然材料制作。一片叶子长在树上的时候不会焦虑，它接受阳光、承接雨水，然后慢慢变成自己的形状。创造者是一波小众的人，他们做可持续的、对社会有价值的事情，同样也需要一个可持续的自我。</p>
+        <p class="parallax-text">In the teak forests at latitude 17°N in Thailand, enormous leaves fall as they always have. Local collectors gather them from the ground — no tree is cut, no leaf is picked.</p>
+        <p class="parallax-text">Washed, hand-dyed and pressed, a fallen leaf becomes leaf leather: waterproof, tough as hide, still carrying its own veins. A second life, small enough to fit in your pocket.</p>
+        <p class="parallax-text-cn">在泰国北纬17度的柚木林里，硕大的叶子如常落下，当地人把它们从地上拾起——不砍一棵树，不摘一片叶。经过清洗、手工染色与压制，一片落叶成为树叶皮革：防水、坚韧如皮革，叶脉依然清晰。这是一片树叶的第二次生命，刚好装进你的口袋。</p>
       </div>
     </div>
   </div>
@@ -143,14 +144,14 @@ import '../styles/global.css';
     <div class="parallax-inner">
       <div>
         <div class="parallax-num">03</div>
-        <div class="parallax-num-label">ALL THE WAY TO THE SEA</div>
-        <div class="parallax-title">All the Way to the Sea</div>
-        <div class="parallax-title-cn">一直游牧到海洋</div>
+        <div class="parallax-num-label">IT TRAVELS WITH YOU</div>
+        <div class="parallax-title">It Travels With You</div>
+        <div class="parallax-title-cn">它陪你去更远的地方</div>
       </div>
       <div>
-        <p class="parallax-text">Fold your hard-earned cards into a sail and let the wind carry you toward an ever-freer sea. Creators are perpetual nomads — from one venture to the next, one city to another.</p>
-        <p class="parallax-text">The ground keeps changing, but the bearing is always further. When nomadic civilisation turned toward the ocean, it was the sea that forged the bravest founders.</p>
-        <p class="parallax-text-cn">把挣来的名片折进风帆，鼓鼓的帆盛满风，游向越来越自由的大海。创造者一直在游牧和探索，从一个项目到下一个项目，从一座城市到另一座城市。脚下的路换了很多次，但方向始终是往更远的地方去。当游牧文明走向海洋文明，正是海洋催生出了一批最勇敢的创业者。</p>
+        <p class="parallax-text">A LeaveBox piece is made to be used: tossed into backpacks, handed across tables, rained on, wiped clean. Fully waterproof, it holds up on the road — from one city, one project, to the next.</p>
+        <p class="parallax-text">Over time it collects your traces: the corner that softens, the sheen where your thumb rests. Your leaf was one of a kind the day you got it. The road you take makes it even more yours.</p>
+        <p class="parallax-text-cn">LeaveBox 的物件是拿来用的：塞进背包、递过桌面、淋过雨，擦干净继续上路。它完全防水，经得起折腾——陪你从一座城市到另一座城市，从一个项目到下一个项目。用得越久，它越像你：磨软的边角，拇指常落的地方泛起的光。这片叶子在到你手上的那天已是唯一，你走过的路，会让它更加只属于你。</p>
       </div>
     </div>
   </div>
@@ -161,6 +162,23 @@ import '../styles/global.css';
   <img src="/6be7be48264528fa96cb05e2f26a2302.jpg" alt="Teak blue leaf texture" />
   <div class="full-image-cap">TEAK BLUE — NO PANTONE</div>
 </div>
+
+<!-- ════════ PICK YOUR LEAF — TEASER ENTRY ════════ -->
+<section class="pyl-banner" id="pick-your-leaf">
+  <div class="container" data-anim>
+    <div class="pyl-banner-inner">
+      <div class="pyl-banner-text">
+        <div class="section-label">PICK YOUR LEAF · COMING SOON</div>
+        <h3 class="pyl-banner-title">No two leaves are alike.<br>Soon, you'll pick yours.</h3>
+        <p class="pyl-banner-cn">每一片叶子都独一无二。很快，你可以亲手挑选属于你的那片。</p>
+      </div>
+      <a href="/pick-your-leaf" class="btn btn--primary pyl-banner-btn" data-cursor="Coming soon">
+        Pick Your Leaf
+        <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
 
@@ -210,10 +228,12 @@ import '../styles/global.css';
 <section class="palette">
   <div class="container" data-anim>
     <div class="section-label" style="text-align:center">PALETTE</div>
-    <h2 class="section-title" style="text-align:center">Three<br>Colours</h2>
-    <p class="section-title-cn" style="text-align:center">三种叶子的颜色</p>
+    <h2 class="section-title" style="text-align:center">Five<br>Colours</h2>
+    <p class="section-title-cn" style="text-align:center">五种叶子的颜色</p>
     <div class="palette-row">
       <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#0E7FA8,#085E80)"></div><div class="palette-name">Teak Blue</div><div class="palette-name-cn">柚木蓝</div><div class="palette-tag">SIGNATURE</div></div>
+      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#A5443A,#7C2F28)"></div><div class="palette-name">Red</div><div class="palette-name-cn">赤砂红</div></div>
+      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#C4A177,#96733F)"></div><div class="palette-name">Natural</div><div class="palette-name-cn">自然原色</div></div>
       <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#4a7c4a,#2d5a2d)"></div><div class="palette-name">Natural Green</div><div class="palette-name-cn">自然绿</div></div>
       <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#2a8c7a,#1a6b5a)"></div><div class="palette-name">Turkish Green</div><div class="palette-name-cn">土耳其绿</div></div>
     </div>
@@ -265,8 +285,8 @@ import '../styles/global.css';
 <section class="poem" id="story">
   <div class="container">
     <div class="poem-block" data-anim>
-      <p class="poem-en">The veins of a leaf trace across its surface,<br>unfolding into a boundless plain.<br>I'll tuck each card I've earned<br>into these small boxes,<br>and the boxes, swollen with wind,<br>will wander all the way to the sea.</p>
-      <p class="poem-cn">树叶的经络游走在叶面，<br>舒展成无垠旷野。<br>我会把一张张自己挣来的名片<br>放进这些小小的 box 里，<br>装着战利品的box，会盛满风，一直游牧到海洋。</p>
+      <p class="poem-en">A leaf fell in a forest at 17°N.<br>Someone picked it up, pressed it,<br>and gave it a second life.<br>Now it rides in your pocket,<br>seeing cities its tree will never see —<br>and no one else has one like it.</p>
+      <p class="poem-cn">一片叶子落在北纬17度的林子里。<br>有人把它拾起、压平，<br>给了它第二次生命。<br>现在它躺在你的口袋里，<br>替那棵树去看它到不了的城市——<br>而世界上，没有第二片和它相同。</p>
     </div>
   </div>
 </section>
@@ -306,7 +326,7 @@ import '../styles/global.css';
   <div class="footer-logo">LEAVE<em>BOX</em></div>
   <div class="footer-sl">Wander Leaf, Wonder Life.</div>
   <div class="footer-cn">一叶游牧，栖遇万象</div>
-  <div class="footer-links"><a href="#">Instagram</a><a href="#">WeChat</a><a href="#">Contact</a></div>
+  <div class="footer-links"><a href="#">Xiaohongshu</a><a href="#">Instagram</a><a href="#">WeChat</a><a href="#">Contact</a></div>
   <div class="footer-copy">A sub-brand of 跳格 OutBox</div>
 </footer>
 

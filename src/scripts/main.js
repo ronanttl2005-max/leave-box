@@ -63,6 +63,10 @@ document.querySelectorAll('.header-nav a').forEach(a=>{
   });
 });
 
+document.querySelectorAll('[data-scroll]').forEach(el=>{
+  el.addEventListener('click',()=>{const t=document.querySelector(el.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+});
+
 const cursor=document.getElementById('cursor'),cursorText=document.getElementById('cursorText');
 if(cursor){
   document.addEventListener('mousemove',e=>{cursor.style.transform=`translate3d(${e.clientX+16}px,${e.clientY-20}px,0)`});
