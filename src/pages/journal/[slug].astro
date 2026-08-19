@@ -10,7 +10,7 @@ const { slug } = Astro.params;
 const entry = journal.find((j) => j.slug === slug)!;
 const paras = entry.body.split('\n\n');
 ---
-<Layout title={`${entry.title} | LeaveBox`} light>
+<Layout title={`${entry.title} | LeaveBox`} theme="steel">
 <img class="cover-full" src={entry.cover} alt="" />
 <article class="article">
   <div class="kicker">{entry.date} · {entry.titleEn}</div>

@@ -4,8 +4,9 @@ import '../styles/global.css';
 interface Props {
   title: string;
   light?: boolean;
+  theme?: 'blue' | 'steel';
 }
-const { title, light = false } = Astro.props;
+const { title, light = false, theme = 'blue' } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -15,12 +16,12 @@ const { title, light = false } = Astro.props;
   <title>{title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body class={`theme-${theme}`}>
   <header class={`header${light ? ' on-light' : ''}`} id="header">
     <div class="header-inner">
-      <a href="/" class="header-logo">LEAVEBOX</a>
+      <a href="/" class="header-logo">LEAVE<span>BOX</span></a>
       <nav class="header-nav" id="nav">
         <a href="/#products">Shop</a>
         <a href="/pick-your-leaf">Archive</a>
@@ -37,7 +38,7 @@ const { title, light = false } = Astro.props;
   <footer class="footer">
     <div class="footer-grid">
       <div>
-        <div class="footer-logo">LEAVEBOX</div>
+        <div class="footer-logo">LEAVE<span>BOX</span></div>
         <p class="footer-line">Every leaf grows only once.</p>
         <p class="footer-cn">每一片叶子，只长一次</p>
       </div>

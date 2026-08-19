@@ -7,6 +7,10 @@ function updateHeader() {
   if (!header) return;
   const y = window.scrollY;
   header.classList.toggle('scrolled', y > 12);
+  if (document.body.classList.contains('theme-steel')) {
+    header.classList.remove('on-light');
+    return;
+  }
   const hb = hero ? hero.offsetHeight : 0;
   const footer = document.querySelector('.footer');
   const ft = footer ? footer.offsetTop - 80 : Infinity;
