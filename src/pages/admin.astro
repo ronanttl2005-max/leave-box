@@ -1,73 +1,156 @@
 ---
-import Layout from '../layouts/Base.astro';
+import '../styles/global.css';
 import products from '../data/products.json';
 import journal from '../data/journal.json';
+import leaves from '../data/leaves.json';
 ---
-<Layout title="Studio | LeaveBox" light>
-<main class="admin">
-  <div class="kicker">Studio</div>
-  <h1>Upload. Log. Publish.</h1>
-  <p class="lede">改动提交到 GitHub 后，Vercel 会重新发布。密码默认 <code>leavebox</code>。Token 只给 leave-box 仓库 Contents 权限。</p>
-
-  <div class="admin-card" id="gate">
-    <label>密码</label>
-    <input id="pw" type="password" />
-    <button class="btn" id="unlock" type="button">进入 ≥</button>
-  </div>
-
-  <div id="studio" hidden>
-    <div class="admin-card">
-      <label>GitHub Personal Access Token</label>
-      <input id="pat" type="password" placeholder="github_pat_..." />
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>LeaveBox Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="studio">
+  <header class="studio-bar">
+    <a class="studio-logo" href="/admin">LEAVE<span>BOX</span> STUDIO</a>
+    <div class="studio-bar-links">
+      <a href="/" target="_blank" rel="noreferrer">打开前台 ↗</a>
     </div>
+  </header>
 
-    <div class="admin-card">
-      <h3>上传图片</h3>
-      <label>保存路径（仓库内）</label>
-      <input id="imgPath" value="public/images/uploads/new.jpg" />
-      <input id="imgFile" type="file" accept="image/*" />
-      <button class="btn" id="uploadBtn" type="button">上传并提交 ≥</button>
-      <p id="uploadMsg"></p>
-    </div>
-
-    <div class="admin-card">
-      <h3>追加一篇笔记</h3>
-      <div class="admin-row">
-        <div><label>标题</label><input id="jTitle" /></div>
-        <div><label>英文标题</label><input id="jTitleEn" /></div>
+  <section class="studio-login" id="gate">
+    <div class="studio-login-box">
+      <div class="kicker">Private studio</div>
+      <h1>改内容。<br>发布到前台。</h1>
+      <p class="studio-lead">这是后台网站。改现货、叶子、笔记、图片，点发布后大约一两分钟，前台就会更新。</p>
+      <label>密码</label>
+      <input id="pw" type="password" autocomplete="current-password" />
+      <div class="studio-actions">
+        <button class="btn" id="unlock" type="button">进入工作室 ≥</button>
       </div>
-      <label>封面图路径</label>
-      <input id="jCover" value="/images/uploads/new.jpg" />
-      <label>摘要</label>
-      <input id="jExcerpt" />
-      <label>正文</label>
-      <textarea id="jBody"></textarea>
-      <button class="btn" id="saveJournal" type="button">追加并提交 ≥</button>
-      <p id="journalMsg"></p>
+      <p class="studio-status" id="loginMsg"></p>
     </div>
+  </section>
 
-    <div class="admin-card">
-      <h3>当前内容</h3>
-      <p>产品 {products.length} 件 · 笔记 {journal.length} 篇</p>
-      <ul>
-        {products.map((p) => <li>{p.nameCn} — {p.price}</li>)}
-        {journal.map((j) => <li>{j.title}</li>)}
-      </ul>
-    </div>
+  <div class="studio-shell" id="app" hidden>
+    <aside class="studio-side">
+      <button type="button" class="is-on" data-tab="shop">现货</button>
+      <button type="button" data-tab="leaves">叶子档案</button>
+      <button type="button" data-tab="notes">笔记</button>
+      <button type="button" data-tab="media">图片</button>
+      <button type="button" data-tab="token">发布凭证</button>
+    </aside>
+    <main class="studio-main">
+      <section class="studio-panel is-on" id="panel-shop">
+        <div class="kicker">Shop · 前台 /#products</div>
+        <h1>现货</h1>
+        <p class="studio-lead">改价格、名字、介绍。发布后首页和商品页一起变。</p>
+        <div id="productList"></div>
+        <div class="studio-actions">
+          <button class="btn btn--ghost" id="addProduct" type="button">新增一件</button>
+          <button class="btn" id="saveProducts" type="button">发布现货到前台 ≥</button>
+        </div>
+        <p class="studio-status" id="productMsg"></p>
+      </section>
+
+      <section class="studio-panel" id="panel-leaves">
+        <div class="kicker">Archive · 前台 /pick-your-leaf</div>
+        <h1>叶子档案</h1>
+        <p class="studio-lead">编号、颜色、备注、是否已售。认领后把状态改成 claimed，前台会标 SOLD。</p>
+        <div id="leafList"></div>
+        <div class="studio-actions">
+          <button class="btn btn--ghost" id="addLeaf" type="button">新增一片</button>
+          <button class="btn" id="saveLeaves" type="button">发布叶子到前台 ≥</button>
+        </div>
+        <p class="studio-status" id="leafMsg"></p>
+      </section>
+
+      <section class="studio-panel" id="panel-notes">
+        <div class="kicker">Notes · 前台 /journal</div>
+        <h1>笔记</h1>
+        <p class="studio-lead">像给杂志写稿。发布后出现在首页笔记区和 Journal 页。</p>
+        <div id="noteList"></div>
+        <div class="studio-actions">
+          <button class="btn btn--ghost" id="addNote" type="button">新写一篇</button>
+          <button class="btn" id="saveNotes" type="button">发布笔记到前台 ≥</button>
+        </div>
+        <p class="studio-status" id="noteMsg"></p>
+      </section>
+
+      <section class="studio-panel" id="panel-media">
+        <div class="kicker">Media</div>
+        <h1>图片</h1>
+        <p class="studio-lead">上传后，把返回的地址填进现货、叶子或笔记的图片栏，再点那边的发布。</p>
+        <div class="studio-card">
+          <label>放到哪个文件夹</label>
+          <select id="imgFolder">
+            <option value="public/images/uploads">uploads（通用）</option>
+            <option value="public/images/products">products（现货）</option>
+            <option value="public/images/leaves">leaves（叶子）</option>
+            <option value="public/images/story">story（笔记封面）</option>
+          </select>
+          <label>文件名（可改）</label>
+          <input id="imgName" placeholder="summer-leaf.jpg" />
+          <label>选择图片</label>
+          <input id="imgFile" type="file" accept="image/*" />
+          <div class="studio-actions">
+            <button class="btn" id="uploadBtn" type="button">上传图片 ≥</button>
+          </div>
+          <p class="studio-status" id="uploadMsg"></p>
+        </div>
+      </section>
+
+      <section class="studio-panel" id="panel-token">
+        <div class="kicker">Publish key</div>
+        <h1>发布凭证</h1>
+        <p class="studio-lead">第一次把 GitHub token 贴在这里。只存在你这台电脑的浏览器里，用来把改动写进仓库，Vercel 会自动更新前台。</p>
+        <div class="studio-card">
+          <label>GitHub Fine-grained token</label>
+          <input id="pat" type="password" placeholder="github_pat_..." autocomplete="off" />
+          <p class="studio-lead" style="margin:1.6rem 0 0">仓库选 leave-box，权限 Contents 选 Read and write。旧 token 页面看不到原文，找不到就新建一个。</p>
+        </div>
+      </section>
+    </main>
   </div>
-</main>
-<script>
+  <div class="studio-toast" id="toast"></div>
+
+<script define:vars={{ products, journal, leaves }}>
   const REPO = 'ronanttl2005-max/leave-box';
   const BRANCH = 'main';
   const gate = document.getElementById('gate');
-  const studio = document.getElementById('studio');
-  document.getElementById('unlock')?.addEventListener('click', () => {
-    const pw = document.getElementById('pw').value;
-    if (pw !== 'leavebox') { alert('密码不对'); return; }
+  const app = document.getElementById('app');
+  const toast = document.getElementById('toast');
+  let shop = JSON.parse(JSON.stringify(products));
+  let archive = JSON.parse(JSON.stringify(leaves));
+  let notes = JSON.parse(JSON.stringify(journal));
+
+  document.getElementById('unlock').addEventListener('click', () => {
+    if (document.getElementById('pw').value !== 'leavebox') {
+      setStatus('loginMsg', '密码不对', true);
+      return;
+    }
     gate.hidden = true;
-    studio.hidden = false;
+    app.hidden = false;
     const saved = sessionStorage.getItem('lb-pat');
     if (saved) document.getElementById('pat').value = saved;
+    renderAll();
+  });
+  document.getElementById('pw').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('unlock').click();
+  });
+
+  document.querySelectorAll('[data-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('is-on'));
+      document.querySelectorAll('.studio-panel').forEach((p) => p.classList.remove('is-on'));
+      btn.classList.add('is-on');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('is-on');
+    });
   });
 
   function pat() {
@@ -75,6 +158,168 @@ import journal from '../data/journal.json';
     sessionStorage.setItem('lb-pat', v);
     return v;
   }
+  function ping(text) {
+    toast.textContent = text;
+    toast.classList.add('is-on');
+    setTimeout(() => toast.classList.remove('is-on'), 3200);
+  }
+  function setStatus(id, text, err) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.classList.toggle('is-err', !!err);
+  }
+  function field(label, key, value, area) {
+    const wrap = document.createElement('div');
+    const lab = document.createElement('label');
+    lab.textContent = label;
+    const input = document.createElement(area ? 'textarea' : 'input');
+    input.value = value || '';
+    input.dataset.key = key;
+    wrap.append(lab, input);
+    return wrap;
+  }
+  function gather(card) {
+    const out = {};
+    card.querySelectorAll('[data-key]').forEach((el) => { out[el.dataset.key] = el.value; });
+    return out;
+  }
+
+  function renderShop() {
+    const box = document.getElementById('productList');
+    box.innerHTML = '';
+    shop.forEach((p, i) => {
+      const card = document.createElement('article');
+      card.className = 'studio-card';
+      if (p.image) {
+        const img = document.createElement('img');
+        img.className = 'studio-thumb';
+        img.src = p.image;
+        img.alt = p.nameCn || '';
+        card.append(img);
+      }
+      const h = document.createElement('h3');
+      h.textContent = p.nameCn || p.name || '未命名';
+      card.append(h);
+      const row = document.createElement('div');
+      row.className = 'studio-row';
+      row.append(
+        field('编号 id', 'id', p.id),
+        field('价格', 'price', p.price),
+        field('英文名', 'name', p.name),
+        field('中文名', 'nameCn', p.nameCn)
+      );
+      card.append(row);
+      card.append(field('英文介绍', 'blurb', p.blurb, true));
+      card.append(field('中文介绍', 'blurbCn', p.blurbCn, true));
+      card.append(field('主图地址', 'image', p.image));
+      card.append(field('更多图片，一行一个', 'images', (p.images || []).join('\n'), true));
+      const del = document.createElement('button');
+      del.className = 'btn btn--ghost';
+      del.type = 'button';
+      del.textContent = '从现货里拿掉';
+      del.addEventListener('click', () => { shop.splice(i, 1); renderShop(); });
+      card.append(del);
+      box.append(card);
+    });
+  }
+  function renderLeaves() {
+    const box = document.getElementById('leafList');
+    box.innerHTML = '';
+    archive.forEach((leaf, i) => {
+      const card = document.createElement('article');
+      card.className = 'studio-card';
+      if (leaf.image) {
+        const img = document.createElement('img');
+        img.className = 'studio-thumb';
+        img.src = leaf.image;
+        img.alt = leaf.id;
+        card.append(img);
+      }
+      const h = document.createElement('h3');
+      h.textContent = leaf.id;
+      card.append(h);
+      const row = document.createElement('div');
+      row.className = 'studio-row';
+      row.append(
+        field('编号', 'id', leaf.id),
+        field('状态 open / claimed', 'status', leaf.status),
+        field('英文色', 'color', leaf.color),
+        field('中文色', 'colorCn', leaf.colorCn)
+      );
+      card.append(row);
+      card.append(field('图片地址', 'image', leaf.image));
+      card.append(field('备注', 'note', leaf.note, true));
+      const del = document.createElement('button');
+      del.className = 'btn btn--ghost';
+      del.type = 'button';
+      del.textContent = '删除这片';
+      del.addEventListener('click', () => { archive.splice(i, 1); renderLeaves(); });
+      card.append(del);
+      box.append(card);
+    });
+  }
+  function renderNotes() {
+    const box = document.getElementById('noteList');
+    box.innerHTML = '';
+    notes.forEach((n, i) => {
+      const card = document.createElement('article');
+      card.className = 'studio-card';
+      if (n.cover) {
+        const img = document.createElement('img');
+        img.className = 'studio-thumb';
+        img.src = n.cover;
+        img.alt = n.title;
+        card.append(img);
+      }
+      const h = document.createElement('h3');
+      h.textContent = n.title || '未命名笔记';
+      card.append(h);
+      const row = document.createElement('div');
+      row.className = 'studio-row';
+      row.append(
+        field('网址后缀 slug', 'slug', n.slug),
+        field('日期', 'date', n.date),
+        field('中文标题', 'title', n.title),
+        field('英文标题', 'titleEn', n.titleEn)
+      );
+      card.append(row);
+      card.append(field('封面图地址', 'cover', n.cover));
+      card.append(field('摘要', 'excerpt', n.excerpt, true));
+      card.append(field('正文，空一行分段', 'body', n.body, true));
+      const del = document.createElement('button');
+      del.className = 'btn btn--ghost';
+      del.type = 'button';
+      del.textContent = '删除这篇';
+      del.addEventListener('click', () => { notes.splice(i, 1); renderNotes(); });
+      card.append(del);
+      box.append(card);
+    });
+  }
+  function renderAll() {
+    renderShop();
+    renderLeaves();
+    renderNotes();
+  }
+
+  function readCards(listId, mapFn) {
+    return [...document.getElementById(listId).children].map((card) => {
+      const raw = gather(card);
+      return mapFn(raw);
+    });
+  }
+
+  document.getElementById('addProduct').addEventListener('click', () => {
+    shop.push({ id: 'new-piece', name: 'New Piece', nameCn: '新物件', status: 'available', price: '¥0', blurb: '', blurbCn: '', image: '', images: [] });
+    renderShop();
+  });
+  document.getElementById('addLeaf').addEventListener('click', () => {
+    archive.push({ id: 'LB-0000', color: 'Teak Blue', colorCn: '柚木蓝', image: '', status: 'open', note: '' });
+    renderLeaves();
+  });
+  document.getElementById('addNote').addEventListener('click', () => {
+    notes.unshift({ slug: 'new-note', title: '新笔记', titleEn: 'New note', date: new Date().toISOString().slice(0, 10), cover: '', excerpt: '', body: '' });
+    renderNotes();
+  });
 
   async function githubGet(path) {
     const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + path + '?ref=' + BRANCH, {
@@ -83,7 +328,6 @@ import journal from '../data/journal.json';
     if (!r.ok) throw new Error(await r.text());
     return r.json();
   }
-
   async function githubPut(path, contentB64, message, sha) {
     const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + path, {
       method: 'PUT',
@@ -93,44 +337,92 @@ import journal from '../data/journal.json';
     if (!r.ok) throw new Error(await r.text());
     return r.json();
   }
-
   function toB64(str) {
     return btoa(unescape(encodeURIComponent(str)));
   }
+  async function publishJson(path, data, message, statusId) {
+    if (!pat()) { setStatus(statusId, '先到「发布凭证」里贴 token', true); return; }
+    setStatus(statusId, '正在发布…');
+    const file = await githubGet(path);
+    await githubPut(path, toB64(JSON.stringify(data, null, 2) + '\n'), message, file.sha);
+    setStatus(statusId, '已发布。一两分钟后刷新前台就能看到。');
+    ping('已发布到前台');
+  }
 
-  document.getElementById('uploadBtn')?.addEventListener('click', async () => {
-    const msg = document.getElementById('uploadMsg');
+  document.getElementById('saveProducts').addEventListener('click', async () => {
     try {
+      shop = readCards('productList', (raw) => ({
+        id: raw.id.trim(),
+        name: raw.name.trim(),
+        nameCn: raw.nameCn.trim(),
+        status: 'available',
+        price: raw.price.trim(),
+        blurb: raw.blurb.trim(),
+        blurbCn: raw.blurbCn.trim(),
+        image: raw.image.trim(),
+        images: raw.images.split('\n').map((s) => s.trim()).filter(Boolean)
+      }));
+      await publishJson('src/data/products.json', shop, 'studio: update shop', 'productMsg');
+    } catch (e) { setStatus('productMsg', String(e.message || e), true); }
+  });
+  document.getElementById('saveLeaves').addEventListener('click', async () => {
+    try {
+      archive = readCards('leafList', (raw) => ({
+        id: raw.id.trim(),
+        color: raw.color.trim(),
+        colorCn: raw.colorCn.trim(),
+        image: raw.image.trim(),
+        status: raw.status.trim() === 'claimed' ? 'claimed' : 'open',
+        note: raw.note.trim()
+      }));
+      await publishJson('src/data/leaves.json', archive, 'studio: update leaves', 'leafMsg');
+    } catch (e) { setStatus('leafMsg', String(e.message || e), true); }
+  });
+  document.getElementById('saveNotes').addEventListener('click', async () => {
+    try {
+      notes = readCards('noteList', (raw) => ({
+        slug: raw.slug.trim() || ('note-' + Date.now()),
+        title: raw.title.trim(),
+        titleEn: raw.titleEn.trim(),
+        date: raw.date.trim(),
+        cover: raw.cover.trim(),
+        excerpt: raw.excerpt.trim(),
+        body: raw.body.trim()
+      }));
+      await publishJson('src/data/journal.json', notes, 'studio: update notes', 'noteMsg');
+    } catch (e) { setStatus('noteMsg', String(e.message || e), true); }
+  });
+
+  document.getElementById('imgFile').addEventListener('change', () => {
+    const file = document.getElementById('imgFile').files[0];
+    if (file && !document.getElementById('imgName').value) {
+      document.getElementById('imgName').value = file.name.replace(/\s+/g, '-').toLowerCase();
+    }
+  });
+  document.getElementById('uploadBtn').addEventListener('click', async () => {
+    const msg = 'uploadMsg';
+    try {
+      if (!pat()) { setStatus(msg, '先到「发布凭证」里贴 token', true); return; }
       const file = document.getElementById('imgFile').files[0];
-      const path = document.getElementById('imgPath').value.trim();
-      if (!file || !path) throw new Error('选图片并填写路径');
-      const buf = await file.arrayBuffer();
-      const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
+      const folder = document.getElementById('imgFolder').value;
+      const name = document.getElementById('imgName').value.trim() || (file && file.name);
+      if (!file || !name) throw new Error('先选一张图');
+      setStatus(msg, '正在上传…');
+      const b64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const path = folder + '/' + name.replace(/^\/+/, '');
       let sha;
       try { sha = (await githubGet(path)).sha; } catch {}
       await githubPut(path, b64, 'studio: upload ' + path, sha);
-      msg.textContent = '已上传。网站大约 1–2 分钟后更新。公开地址：/' + path.replace(/^public/, '');
-    } catch (e) { msg.textContent = String(e.message || e); }
-  });
-
-  document.getElementById('saveJournal')?.addEventListener('click', async () => {
-    const msg = document.getElementById('journalMsg');
-    try {
-      const file = await githubGet('src/data/journal.json');
-      const json = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, '')))));
-      const slug = document.getElementById('jTitleEn').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || ('entry-' + Date.now());
-      json.unshift({
-        slug,
-        title: document.getElementById('jTitle').value.trim(),
-        titleEn: document.getElementById('jTitleEn').value.trim(),
-        date: new Date().toISOString().slice(0, 10),
-        cover: document.getElementById('jCover').value.trim(),
-        excerpt: document.getElementById('jExcerpt').value.trim(),
-        body: document.getElementById('jBody').value.trim()
-      });
-      await githubPut('src/data/journal.json', toB64(JSON.stringify(json, null, 2) + '\n'), 'studio: add journal ' + slug, file.sha);
-      msg.textContent = '已提交。发布后出现在 /journal/' + slug;
-    } catch (e) { msg.textContent = String(e.message || e); }
+      const publicPath = '/' + path.replace(/^public\//, '');
+      setStatus(msg, '已上传。复制这个地址填到现货/叶子/笔记里：' + publicPath);
+      ping('图片已上传');
+    } catch (e) { setStatus(msg, String(e.message || e), true); }
   });
 </script>
-</Layout>
+</body>
+</html>

@@ -267,14 +267,56 @@ img{max-width:100%;display:block}
 .leaf-modal-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.4rem}
 .leaf-close{margin-top:2rem;background:none;border:0;font-family:var(--mono);font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--faint)}
 
-.admin{max-width:86rem;margin:0 auto;padding:calc(var(--nav) + 4rem) var(--pad) 8rem}
-.admin h1{font-family:var(--display);text-transform:uppercase;font-size:4.8rem;line-height:.9}
-.admin-card{background:var(--paper);padding:2.4rem;border:1px solid var(--line);margin:1.6rem 0}
-.admin input,.admin textarea{width:100%;padding:1.2rem 1.4rem;border:1px solid var(--line);background:var(--bg);font:inherit;margin:.6rem 0 1.2rem;border-radius:0}
-.admin textarea{min-height:12rem}
-.admin label{font-family:var(--mono);font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase}
-.admin-row{display:grid;grid-template-columns:1fr;gap:1.2rem}
-@media(min-width:700px){.admin-row{grid-template-columns:1fr 1fr}}
+.studio{min-height:100vh;background:var(--bg);color:var(--ink)}
+.studio-bar{
+  position:sticky;top:0;z-index:40;height:6.4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.4rem;border-bottom:1px solid var(--line);background:rgba(244,248,251,.94);
+}
+.studio-logo{font-family:var(--display);font-weight:700;letter-spacing:.16em;font-size:2rem;text-decoration:none}
+.studio-logo span{color:var(--blue)}
+.studio-bar-links{display:flex;gap:1.6rem;align-items:center}
+.studio-bar-links a{font-family:var(--mono);font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;opacity:.7}
+.studio-bar-links a:hover{opacity:1}
+.studio-login{
+  min-height:calc(100vh - 6.4rem);display:flex;align-items:center;justify-content:center;padding:4rem 2.4rem;
+}
+.studio-login-box{width:min(44rem,100%)}
+.studio-login-box h1{font-family:var(--display);font-size:5.6rem;line-height:.9;margin:1.2rem 0 1.6rem}
+.studio-shell{display:grid;grid-template-columns:22rem 1fr;min-height:calc(100vh - 6.4rem)}
+@media(max-width:860px){.studio-shell{grid-template-columns:1fr}}
+.studio-side{border-right:1px solid var(--line);padding:2.4rem 0}
+@media(max-width:860px){.studio-side{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow:auto}}
+.studio-side button{
+  display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  font-family:var(--mono);font-size:1.2rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:1.4rem 2.4rem;color:var(--muted);
+}
+.studio-side button.is-on{color:var(--ink);background:var(--paper)}
+.studio-main{padding:3.2rem 3.2rem 8rem}
+.studio-panel{display:none}
+.studio-panel.is-on{display:block}
+.studio-panel h1{font-family:var(--display);font-size:clamp(3.6rem,5vw,5.6rem);line-height:.9;margin:.4rem 0 1.2rem}
+.studio-lead{font-family:var(--cn);color:var(--muted);max-width:52rem;line-height:1.7;margin-bottom:2.8rem}
+.studio-card{background:#fff;border:1px solid var(--line);padding:2.4rem;margin-bottom:1.6rem}
+.studio-card h3{font-family:var(--display);font-size:2.4rem;letter-spacing:.04em;margin-bottom:1.6rem}
+.studio label{display:block;font-family:var(--mono);font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:1rem 0 .5rem}
+.studio input,.studio textarea,.studio select{
+  width:100%;padding:1.2rem 1.4rem;border:1px solid var(--line);background:var(--bg);
+  font:inherit;color:inherit;border-radius:0;
+}
+.studio textarea{min-height:12rem;resize:vertical}
+.studio-row{display:grid;grid-template-columns:1fr;gap:1.2rem}
+@media(min-width:700px){.studio-row{grid-template-columns:1fr 1fr}}
+.studio-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.studio-status{font-family:var(--cn);font-size:1.4rem;margin-top:1.2rem;color:var(--blue-d);min-height:1.6rem}
+.studio-status.is-err{color:#a5443a}
+.studio-toast{
+  position:fixed;bottom:2.4rem;right:2.4rem;z-index:70;display:none;
+  background:var(--ink);color:#fff;padding:1.4rem 1.8rem;font-family:var(--mono);font-size:1.2rem;letter-spacing:.08em;
+}
+.studio-toast.is-on{display:block}
+.studio-thumb{width:100%;aspect-ratio:16/10;object-fit:cover;background:#111;margin-bottom:1.2rem}
 
 [data-anim]{opacity:0;transform:translateY(1.6rem);transition:opacity .6s ease,transform .6s ease}
 [data-anim].visible{opacity:1;transform:none}
