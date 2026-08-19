@@ -1,39 +1,24 @@
 ---
-import '../styles/global.css';
+import Layout from '../layouts/Base.astro';
 import products from '../data/products.json';
 import journal from '../data/journal.json';
 ---
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Studio | LeaveBox</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet" />
-</head>
-<body>
-<header class="header on-light" id="header">
-  <div class="header-inner">
-    <a href="/" class="header-logo">LEAVE<em>BOX</em></a>
-    <nav class="header-nav"><a href="/">Site</a></nav>
-  </div>
-</header>
+<Layout title="Studio | LeaveBox" light>
 <main class="admin">
-  <div class="section-label">STUDIO · 简易后台</div>
-  <h1>上传图片、改叙事</h1>
-  <p class="shop-card-blurb" style="padding-left:0;max-width:64rem">这个后台会把改动提交到 GitHub 仓库，Vercel 自动重新发布。第一次需要填一个 GitHub Token（只给 leave-box 仓库 Contents 权限）。密码默认 <code>leavebox</code>。</p>
+  <div class="kicker">Studio</div>
+  <h1>Upload. Log. Publish.</h1>
+  <p class="lede">改动提交到 GitHub 后，Vercel 会重新发布。密码默认 <code>leavebox</code>。Token 只给 leave-box 仓库 Contents 权限。</p>
 
   <div class="admin-card" id="gate">
     <label>密码</label>
     <input id="pw" type="password" />
-    <button class="btn btn--primary" id="unlock" type="button">进入</button>
+    <button class="btn" id="unlock" type="button">进入 ≥</button>
   </div>
 
   <div id="studio" hidden>
     <div class="admin-card">
       <label>GitHub Personal Access Token</label>
-      <input id="pat" type="password" placeholder="ghp_..." />
-      <p class="shop-card-blurb" style="padding-left:0">在 GitHub → Settings → Developer settings → Fine-grained token，仓库选 leave-box，权限 Contents: Read and write。</p>
+      <input id="pat" type="password" placeholder="github_pat_..." />
     </div>
 
     <div class="admin-card">
@@ -41,29 +26,29 @@ import journal from '../data/journal.json';
       <label>保存路径（仓库内）</label>
       <input id="imgPath" value="public/images/uploads/new.jpg" />
       <input id="imgFile" type="file" accept="image/*" />
-      <button class="btn btn--primary" id="uploadBtn" type="button">上传并提交</button>
+      <button class="btn" id="uploadBtn" type="button">上传并提交 ≥</button>
       <p id="uploadMsg"></p>
     </div>
 
     <div class="admin-card">
-      <h3>写一篇叙事（追加到 journal.json）</h3>
+      <h3>追加一篇笔记</h3>
       <div class="admin-row">
         <div><label>标题</label><input id="jTitle" /></div>
         <div><label>英文标题</label><input id="jTitleEn" /></div>
       </div>
-      <label>封面图路径，例如 /images/uploads/new.jpg</label>
+      <label>封面图路径</label>
       <input id="jCover" value="/images/uploads/new.jpg" />
       <label>摘要</label>
       <input id="jExcerpt" />
       <label>正文</label>
       <textarea id="jBody"></textarea>
-      <button class="btn btn--primary" id="saveJournal" type="button">追加并提交</button>
+      <button class="btn" id="saveJournal" type="button">追加并提交 ≥</button>
       <p id="journalMsg"></p>
     </div>
 
     <div class="admin-card">
-      <h3>当前内容（只读）</h3>
-      <p><strong>产品</strong> {products.length} 件 · <strong>叙事</strong> {journal.length} 篇</p>
+      <h3>当前内容</h3>
+      <p>产品 {products.length} 件 · 笔记 {journal.length} 篇</p>
       <ul>
         {products.map((p) => <li>{p.nameCn} — {p.price}</li>)}
         {journal.map((j) => <li>{j.title}</li>)}
@@ -148,5 +133,4 @@ import journal from '../data/journal.json';
     } catch (e) { msg.textContent = String(e.message || e); }
   });
 </script>
-</body>
-</html>
+</Layout>

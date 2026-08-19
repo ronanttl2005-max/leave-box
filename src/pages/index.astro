@@ -1,351 +1,188 @@
 ---
-import '../styles/global.css';
+import Layout from '../layouts/Base.astro';
 import products from '../data/products.json';
 import journal from '../data/journal.json';
+import leaves from '../data/leaves.json';
+
+const codes: Record<string, string> = {
+  'compass-pouch': 'LB01 COMPASS',
+  'waic-pouch': 'LB02 DRIFT',
+};
+const fresh = leaves.slice(0, 8);
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LeaveBox — Wander Leaf, Wonder Life</title>
-<link
-  href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Bebas+Neue&family=Azeret+Mono:wght@400;500&display=swap"
-  rel="stylesheet"
-/>
-</head>
-<body>
-
-<div class="cursor" id="cursor"><span id="cursorText"></span></div>
-
-<div class="bg-picker">
-  <span class="bg-picker-label">BG</span>
-  <div class="bg-picker-dots">
-    <div class="bg-dot active" style="background:#FCF6EC" data-bg="#FCF6EC" data-surface="#F1E9DD" data-elevated="#EFE9DF" title="Cream"></div>
-    <div class="bg-dot" style="background:#F5F5F0" data-bg="#F5F5F0" data-surface="#EAEAE3" data-elevated="#E5E5DE" title="Cool Gray"></div>
-    <div class="bg-dot" style="background:#F0F4F8" data-bg="#F0F4F8" data-surface="#E2E8EE" data-elevated="#D8DFE7" title="Ice Blue"></div>
-    <div class="bg-dot" style="background:#FFFFFF;border:1px solid rgba(0,0,0,.1)" data-bg="#FFFFFF" data-surface="#F5F5F5" data-elevated="#EBEBEB" title="Pure White"></div>
-    <div class="bg-dot" style="background:#1D1916" data-bg="#1D1916" data-surface="#2C2722" data-elevated="#3A3330" data-theme="dark" title="Dark"></div>
-  </div>
-</div>
-
-<header class="header" id="header">
-  <div class="header-inner">
-    <a href="#" class="header-logo">LEAVE<em>BOX</em></a>
-    <nav class="header-nav">
-      <a href="#products">Shop</a>
-      <a href="/pick-your-leaf" class="nav-pyl">Pick Your Leaf</a>
-      <a href="/journal">Journal</a>
-      <a href="#material">Material</a>
-    </nav>
-    <a href="/pick-your-leaf" class="btn btn--header">
-      Claim a Leaf
-      <span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-    </a>
-  </div>
-</header>
-
-<!-- ════════ HERO ════════ -->
+<Layout title="LeaveBox — Every leaf grows only once">
 <section class="hero" id="hero">
   <div class="hero-bg"></div>
   <div class="hero-ov"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-content" data-anim>
-    <h1 class="hero-brand">LEAVE<span>BOX</span></h1>
-    <p class="hero-slogan">Every leaf grows only once.</p>
+  <div class="hero-content">
+    <h1 class="hero-brand">LEAVEBOX</h1>
+    <p class="hero-slogan">Every leaf grows only once</p>
     <p class="hero-slogan-cn">每一片叶子，只长一次</p>
-    <div class="hero-btn-wrap">
-      <a href="/pick-your-leaf" class="btn btn--light" data-cursor="Pick your leaf">
-        Pick Your Leaf
-        <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </a>
-    </div>
-    <div class="hero-meta">
-      <div class="hero-meta-item">
-        <span class="hero-meta-label">MATERIAL</span>
-        <span class="hero-meta-value">Natural Teak Leaf</span>
+    <div class="hero-row">
+      <a class="btn btn--light" href="/pick-your-leaf">Pick your leaf ≥</a>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Material</span>
+          <span class="hero-meta-value">Teak leaf leather</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Origin</span>
+          <span class="hero-meta-value">17°N, Thailand</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Rule</span>
+          <span class="hero-meta-value">Sold = delisted</span>
+        </div>
       </div>
-      <div class="hero-meta-item">
-        <span class="hero-meta-label">ORIGIN</span>
-        <span class="hero-meta-value">Latitude 17°N in Thailand</span>
-      </div>
-      <div class="hero-meta-item">
-        <span class="hero-meta-label">BY</span>
-        <span class="hero-meta-value">跳格 OutBox</span>
-      </div>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <div class="hero-scroll-box"><span class="hero-scroll-text">SCROLL</span></div>
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-  </div>
-</section>
-
-<div class="bridge bridge--hero"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ PHILOSOPHY ════════ -->
-<section class="philosophy" id="philosophy">
-  <div class="philosophy-bg"></div>
-  <div class="container" data-anim>
-    <div class="philosophy-label">PHILOSOPHY</div>
-    <h2 class="philosophy-headline"><span>Inspired by</span><span>Conscious Living</span></h2>
-    <p class="philosophy-sub">Beyond the Expected</p>
-    <p class="philosophy-sub">Curated for Curious Souls</p>
-    <div class="philosophy-cn"><p>植根于可持续的生活意识，与不可预测的创造者同行</p></div>
-  </div>
-</section>
-
-<div class="bridge bridge--up"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ POEM ════════ -->
-<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ ORGANIC PARALLAX PANELS ════════ -->
-<div class="parallax-stack">
-  <div class="parallax-panel" data-parallax>
-    <div class="parallax-blob"></div>
-    <div class="parallax-panel-top"></div>
-    <div class="parallax-inner">
-      <div>
-        <div class="parallax-num">01</div>
-        <div class="parallax-num-label">THE UNPREDICTABLE EVERYTHING</div>
-        <div class="parallax-title">The Unpredictable Everything</div>
-        <div class="parallax-title-cn">不可预测的一切</div>
-      </div>
-      <div>
-        <p class="parallax-text">Every leaf is different. Hand-dyed and pressed from natural teak leaves, the colour and texture of every finished product is unpredictable — and therefore irreplaceable.</p>
-        <p class="parallax-text">Like the nomadic path of every creator, nothing worth making comes with a formula. The beauty is in the accident, the imperfection, the unrepeatable moment.</p>
-        <p class="parallax-text-cn">每一片叶子都不同。纯天然的叶子经过手工染色与压制，最终的每一个产品颜色都不可预测，也因此不可替代。和创造者的游牧旅途一样，所有值得做的事都没有参考答案。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="parallax-panel" data-parallax>
-    <div class="parallax-blob"></div>
-    <div class="parallax-panel-top"></div>
-    <div class="parallax-inner">
-      <div>
-        <div class="parallax-num">02</div>
-        <div class="parallax-num-label">A LEAF'S SECOND LIFE</div>
-        <div class="parallax-title">A Leaf's Second Life</div>
-        <div class="parallax-title-cn">一片树叶的第二次生命</div>
-      </div>
-      <div>
-        <p class="parallax-text">In the teak forests at latitude 17°N in Thailand, enormous leaves fall as they always have. Local collectors gather them from the ground — no tree is cut, no leaf is picked.</p>
-        <p class="parallax-text">Washed, hand-dyed and pressed, a fallen leaf becomes leaf leather: waterproof, tough as hide, still carrying its own veins. A second life, small enough to fit in your pocket.</p>
-        <p class="parallax-text-cn">在泰国北纬17度的柚木林里，硕大的叶子如常落下，当地人把它们从地上拾起——不砍一棵树，不摘一片叶。经过清洗、手工染色与压制，一片落叶成为树叶皮革：防水、坚韧如皮革，叶脉依然清晰。这是一片树叶的第二次生命，刚好装进你的口袋。</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="parallax-panel" data-parallax>
-    <div class="parallax-blob"></div>
-    <div class="parallax-panel-top"></div>
-    <div class="parallax-inner">
-      <div>
-        <div class="parallax-num">03</div>
-        <div class="parallax-num-label">IT TRAVELS WITH YOU</div>
-        <div class="parallax-title">It Travels With You</div>
-        <div class="parallax-title-cn">它陪你去更远的地方</div>
-      </div>
-      <div>
-        <p class="parallax-text">A LeaveBox piece is made to be used: tossed into backpacks, handed across tables, rained on, wiped clean. Fully waterproof, it holds up on the road — from one city, one project, to the next.</p>
-        <p class="parallax-text">Over time it collects your traces: the corner that softens, the sheen where your thumb rests. Your leaf was one of a kind the day you got it. The road you take makes it even more yours.</p>
-        <p class="parallax-text-cn">LeaveBox 的物件是拿来用的：塞进背包、递过桌面、淋过雨，擦干净继续上路。它完全防水，经得起折腾——陪你从一座城市到另一座城市，从一个项目到下一个项目。用得越久，它越像你：磨软的边角，拇指常落的地方泛起的光。这片叶子在到你手上的那天已是唯一，你走过的路，会让它更加只属于你。</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- FULL IMAGE -->
-<div class="full-image" data-img-parallax>
-  <img src="/6be7be48264528fa96cb05e2f26a2302.jpg" alt="Teak blue leaf texture" />
-  <div class="full-image-cap">TEAK BLUE — NO PANTONE</div>
-</div>
-
-<!-- ════════ PICK YOUR LEAF — TEASER ENTRY ════════ -->
-<section class="pyl-banner" id="pick-your-leaf">
-  <div class="container" data-anim>
-    <div class="pyl-banner-inner">
-      <div class="pyl-banner-text">
-        <div class="section-label">PICK YOUR LEAF · LIVE</div>
-        <h3 class="pyl-banner-title">No two leaves are alike.<br>Pick the one that becomes yours.</h3>
-        <p class="pyl-banner-cn">每一片叶子都独一无二。现在就可以认领属于你的那片。</p>
-      </div>
-      <a href="/pick-your-leaf" class="btn btn--primary pyl-banner-btn" data-cursor="Open the archive">
-        Open Archive
-        <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </a>
     </div>
   </div>
 </section>
 
-<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ PRODUCTS ════════ -->
-<section class="products" id="products">
+<section class="manifesto" data-anim>
   <div class="container">
-    <div data-anim>
-      <div class="section-label" style="text-align:center">IN STOCK · 现货</div>
-      <h2 class="section-title" style="text-align:center">Two<br>Pieces</h2>
-      <p class="section-title-cn" style="text-align:center">目前只上这两件。每一件叶脉不同。</p>
+    <div class="kicker">The material, not the metaphor</div>
+    <h2 class="manifesto-h">Fallen teak leaves. Pressed into leather. Every piece one of one.</h2>
+    <div class="manifesto-copy">
+      <p>柚木叶从树上落下，被捡起，不砍树。清洗、染色、压制，变成防水、耐磨、湿布就能擦的树叶皮革。叶脉还在。枝痕还在。世界上没有第二片相同的。</p>
+      <p>我们做不出两件一样的东西——想做也做不到。你买走的不是一个款式，是一片具体的叶子。售出即下架。</p>
     </div>
-    <div class="shop-grid" data-anim="stagger">
+    <div class="fact-row">
+      <div class="fact"><div class="fact-n">01 Origin</div><div class="fact-v">17°N</div></div>
+      <div class="fact"><div class="fact-n">02 Cut</div><div class="fact-v">Fallen only</div></div>
+      <div class="fact"><div class="fact-n">03 Water</div><div class="fact-v">100% proof</div></div>
+      <div class="fact"><div class="fact-n">04 Copy</div><div class="fact-v">Impossible</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="products">
+  <div class="container">
+    <div class="shop-head" data-anim>
+      <div>
+        <div class="kicker">In stock · 现货</div>
+        <h2>Two objects.<br>Eleven veins waiting.</h2>
+      </div>
+      <a class="btn" href="/pick-your-leaf">Open archive ≥</a>
+    </div>
+    <div class="shop-grid">
       {products.map((p) => (
-        <a class="shop-card" href={`/product/${p.id}`} data-cursor="View">
-          <div class="shop-card-img">
-            <img src={p.image} alt={p.nameCn} />
-          </div>
+        <a class="shop-card" href={`/product/${p.id}`}>
+          <div class="shop-card-img"><img src={p.image} alt={p.nameCn} /></div>
           <div class="shop-card-meta">
             <div>
-              <div class="shop-card-name">{p.name}</div>
-              <div class="shop-card-name-cn">{p.nameCn}</div>
+              <div class="shop-sku">{codes[p.id]}</div>
+              <div class="shop-name">{codes[p.id].replace(/^LB\d+\s/, '')}</div>
+              <div class="shop-name-cn">{p.nameCn}</div>
             </div>
-            <div class="shop-card-price">{p.price}</div>
+            <div class="shop-price">{p.price}</div>
           </div>
-          <p class="shop-card-blurb">{p.blurbCn}</p>
         </a>
       ))}
     </div>
   </div>
 </section>
 
-<div class="bridge bridge--to-surface"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
+<section class="fresh" id="archive">
+  <div class="container">
+    <div class="fresh-head" data-anim>
+      <div>
+        <div class="kicker">Freshly archived · 新编号</div>
+        <h2>Pick the leaf.<br>Then we make the object.</h2>
+      </div>
+      <p class="fresh-note">像翻工厂库存。点开叶脉，认领编号。做成你的包之后，这片叶子从档案里消失。</p>
+    </div>
+    <div class="leaf-grid">
+      {fresh.map((leaf) => (
+        <a class:list={['leaf-card', leaf.status === 'claimed' && 'is-claimed']} href="/pick-your-leaf">
+          <img src={leaf.image} alt={leaf.id} />
+          <div class="leaf-card-cap">
+            <div class="leaf-card-id">{leaf.id}</div>
+            <div class="leaf-card-color">{leaf.colorCn}</div>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="fresh-more">
+      <a class="btn btn--ghost" href="/pick-your-leaf">See all numbered leaves ≥</a>
+    </div>
+  </div>
+</section>
 
-<!-- PALETTE -->
+<section class="process" id="material">
+  <div class="container">
+    <div class="kicker" style="color:rgba(255,255,255,.4)">How a leaf becomes an object</div>
+    <h2>Four steps. No pantone. No two alike.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01 Collect</div>
+        <h3>拾</h3>
+        <p>北纬 17° 的柚木林。叶子自己落下。当地人从地上捡——不砍一棵树，不摘一片叶。</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02 Wash</div>
+        <h3>洗</h3>
+        <p>清洗、去柄、摊平。这一步决定叶子能不能成为材料，而不是标本。</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03 Dye</div>
+        <h3>染</h3>
+        <p>手工染色。批次不同，颜色就不同。我们给不出色卡，因为大自然不出色卡。</p>
+      </div>
+      <div class="step">
+        <div class="step-n">04 Press</div>
+        <h3>压</h3>
+        <p>压成树叶皮革：防水、坚韧、湿布可擦。叶脉留下，成为你那一件的指纹。</p>
+      </div>
+    </div>
+    <dl class="specs">
+      <div class="spec"><dt>Material</dt><dd>纯天然柚木叶 / Teak leaf leather</dd></div>
+      <div class="spec"><dt>Patent</dt><dd>Mr.LEAFLEATHER® Thailand</dd></div>
+      <div class="spec"><dt>Care</dt><dd>湿布擦拭。不要拿去机洗。</dd></div>
+      <div class="spec"><dt>Variance</dt><dd>枝痕、色斑、色差都是叶子长过的证据。</dd></div>
+      <div class="spec"><dt>Return</dt><dd>孤品不可退。认领即签字。</dd></div>
+      <div class="spec"><dt>Brand</dt><dd>LeaveBox · 跳格 OutBox</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="palette">
   <div class="container" data-anim>
-    <div class="section-label" style="text-align:center">PALETTE</div>
-    <h2 class="section-title" style="text-align:center">Five<br>Colours</h2>
-    <p class="section-title-cn" style="text-align:center">五种叶子的颜色</p>
-    <div class="palette-row">
-      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#0E7FA8,#085E80)"></div><div class="palette-name">Teak Blue</div><div class="palette-name-cn">柚木蓝</div><div class="palette-tag">SIGNATURE</div></div>
-      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#A5443A,#7C2F28)"></div><div class="palette-name">Red</div><div class="palette-name-cn">赤砂红</div></div>
-      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#C4A177,#96733F)"></div><div class="palette-name">Natural</div><div class="palette-name-cn">自然原色</div></div>
-      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#4a7c4a,#2d5a2d)"></div><div class="palette-name">Natural Green</div><div class="palette-name-cn">自然绿</div></div>
-      <div class="palette-chip"><div class="palette-dot" style="background:linear-gradient(135deg,#2a8c7a,#1a6b5a)"></div><div class="palette-name">Turkish Green</div><div class="palette-name-cn">土耳其绿</div></div>
+    <div class="kicker">Colour, approximately</div>
+    <h2>Five colours.<br>None of them Pantone.</h2>
+    <p class="palette-lead">同一名称下的两片叶子也不会一样。下面只是方向，不是承诺。</p>
+    <div class="swatches">
+      <div class="swatch" style="background:#0E7FA8"><div class="swatch-name">Teak Blue</div><div class="swatch-cn">柚木蓝</div></div>
+      <div class="swatch" style="background:#A5443A"><div class="swatch-name">Red</div><div class="swatch-cn">赤砂红</div></div>
+      <div class="swatch" style="background:#C4A177;color:#111"><div class="swatch-name">Natural</div><div class="swatch-cn">自然原色</div></div>
+      <div class="swatch" style="background:#3F6B3F"><div class="swatch-name">Green</div><div class="swatch-cn">自然绿</div></div>
+      <div class="swatch" style="background:#1F7A6A"><div class="swatch-name">Turkish</div><div class="swatch-cn">土耳其绿</div></div>
     </div>
   </div>
 </section>
 
-<div class="bridge bridge--to-dark"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ MATERIAL ════════ -->
-<section class="dark-section" id="material">
-  <div class="dark-glow dark-glow--1"></div>
-  <div class="dark-glow dark-glow--2"></div>
+<section class="notes-home" id="journal">
   <div class="container">
-    <div class="dark-header" data-anim>
-      <div class="dark-label">LEAF LEATHER · PATENTED</div>
-      <h2 class="dark-title">Leaf<br>Leather</h2>
-      <div class="dark-title-cn">树叶皮革</div>
-      <div class="dark-inv">MR.LEAFLEATHER® THAILAND</div>
-    </div>
-    <div class="dark-grid">
-      <div data-anim>
-        <p class="dark-text">Born from the teak tree — king of the tropical forests near latitude 17°N — whose enormous, resilient leaves once roofed tribal dwellings.</p>
-        <p class="dark-text">LeaveBox partners with LEAFLEATHER. The bio-material is developed by Mr.LEAFLEATHER® Thailand, applying architectural structural logic to transform natural teak leaves into a high-performance sustainable material.</p>
-        <p class="dark-text">Fully waterproof, remarkably durable, and cleanable with nothing more than a damp cloth.</p>
-        <p class="dark-text-cn">柚木，生长于北纬17度一带热带地区的树中之王，硕大坚韧的叶片曾被用作部落建筑的屋顶材料。</p>
-        <p class="dark-text-cn">本产品与LEAFLEATHER合作，所使用的生物材料均由 Mr.LEAFLEATHER® Thailand 研发，依托建筑学结构逻辑，将天然柚木叶转化为高性能可持续材料。100% 防水，坚韧程度媲美动物皮革，湿布擦拭即可去除污渍。</p>
-      </div>
-      <div class="specs-grid" data-anim="stagger">
-        <div class="spec"><div class="spec-label">Origin</div><div class="spec-val">Latitude 17°N, Thailand</div><div class="spec-val-cn">北纬17度 · 泰国</div></div>
-        <div class="spec"><div class="spec-label">Patent</div><div class="spec-val">Mr.LEAFLEATHER®</div><div class="spec-val-cn">专利生物材料技术</div></div>
-        <div class="spec"><div class="spec-label">Material</div><div class="spec-val">Pure Natural Teak Leaf</div><div class="spec-val-cn">纯天然柚木叶</div></div>
-        <div class="spec"><div class="spec-label">Uniqueness</div><div class="spec-val">Every Piece Is One of a Kind</div><div class="spec-val-cn">每件产品纹理独一无二</div></div>
-      </div>
-    </div>
+    <div class="kicker">Field notes</div>
+    <h2>Not a magazine.<br>A factory log.</h2>
+    {journal.map((j) => (
+      <a class="note-row" href={`/journal/${j.slug}`}>
+        <img src={j.cover} alt="" />
+        <div>
+          <div class="note-date">{j.date} · {j.titleEn}</div>
+          <h3>{j.title}</h3>
+          <p>{j.excerpt}</p>
+        </div>
+        <div class="kicker" style="margin:0">Read ≥</div>
+      </a>
+    ))}
   </div>
 </section>
 
-<div class="bridge bridge--from-dark"></div>
-
-<!-- CRAFT IMAGES -->
-<div class="img-pair" data-img-parallax>
-  <img src="/6be7be48264528fa96cb05e2f26a2302.jpg" alt="Leaf leather texture" />
-  <img src="/6be7be48264528fa96cb05e2f26a2302.jpg" alt="Leaf leather detail" style="object-position:right center" />
-</div>
-
-<div class="bridge bridge--to-surface"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- POEM -->
-<section class="poem" id="story">
+<section class="close-band">
   <div class="container">
-    <div class="poem-block" data-anim>
-      <p class="poem-en">A leaf fell in a forest at 17°N.<br>Someone picked it up, pressed it,<br>and gave it a second life.<br>Now it rides in your pocket,<br>seeing cities its tree will never see —<br>and no one else has one like it.</p>
-      <p class="poem-cn">一片叶子落在北纬17度的林子里。<br>有人把它拾起、压平，<br>给了它第二次生命。<br>现在它躺在你的口袋里，<br>替那棵树去看它到不了的城市——<br>而世界上，没有第二片和它相同。</p>
-    </div>
+    <h2>Every leaf grows only once.</h2>
+    <a class="btn" href="/pick-your-leaf">Claim a numbered leaf ≥</a>
   </div>
 </section>
-
-<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- JOURNAL -->
-<section class="journal-home" id="journal">
-  <div class="container">
-    <div data-anim>
-      <div class="section-label" style="text-align:center">JOURNAL · 叙事</div>
-      <h2 class="section-title" style="text-align:center">Stories</h2>
-      <p class="section-title-cn" style="text-align:center">材料、叶子、创造者。从后台随时加新的一篇。</p>
-    </div>
-    <div class="journal-grid" data-anim="stagger">
-      {journal.map((j) => (
-        <a class="journal-card" href={`/journal/${j.slug}`} data-cursor="Read">
-          <div class="journal-card-img"><img src={j.cover} alt={j.title} /></div>
-          <div class="journal-card-body">
-            <div class="journal-card-date">{j.date} · {j.titleEn}</div>
-            <h3>{j.title}</h3>
-            <p>{j.excerpt}</p>
-          </div>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-
-<div class="bridge bridge--down"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- NOTES -->
-<section class="notes">
-  <div class="container" data-anim>
-    <div class="section-label" style="text-align:center">SHOPPING NOTES</div>
-    <div class="notes-grid">
-      <div class="note-card"><div class="note-title">About the Product</div><div class="note-title-cn">关于产品</div><p class="note-text">No two teak leaves are alike; every product is one of a kind. Some carry the trace of a branch, others a richer vein texture. The actual item received shall prevail.</p><p class="note-text-cn">世界上没有两片完全相同的柚木叶，每一件产品都独一无二。有些保留了树干的痕迹，有些拥有更丰富的叶脉纹理，请以收到实物为准。</p></div>
-      <div class="note-card"><div class="note-title">Colour Variance</div><div class="note-title-cn">关于色差</div><p class="note-text">All photos are shot from the real item with minimal brightness adjustment. Slight colour differences may occur due to lighting and screen settings.</p><p class="note-text-cn">产品图为 100% 实物拍摄，仅做亮度微调。因拍摄光线与显示器差异，可能存在轻微色差。</p></div>
-      <div class="note-card"><div class="note-title">Care &amp; Cleaning</div><div class="note-title-cn">关于清洗</div><p class="note-text">Leaf Leather is 100% waterproof with durability comparable to animal leather. Simply wipe with a damp cloth. Sizes may vary ±1–2 cm due to handmade measurement.</p><p class="note-text-cn">树叶皮革 100% 防水，坚韧程度媲美动物皮革。湿布擦拭即可去除污渍。尺寸因手工测量可能有 1-2cm 误差。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- BRIDGE: notes → closing (closing now BELOW notes) -->
-<div class="bridge bridge--up"><div class="bridge-line"></div><div class="bridge-dot"></div></div>
-
-<!-- ════════ CLOSING ════════ -->
-<section class="closing">
-  <div class="closing-glow"></div>
-  <div class="container" data-anim>
-    <div class="closing-eyebrow">LEAVEBOX</div>
-    <h2 class="closing-title"><span>Every Leaf</span><span>Grows Only Once</span></h2>
-    <div class="closing-cn"><p>每一片叶子，只长一次。选中它，它就成为你的。</p></div>
-    <div class="closing-divider"></div>
-    <p class="closing-quote">All worth making has no formula.</p>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-glow"></div>
-  <div class="footer-logo">LEAVE<em>BOX</em></div>
-  <div class="footer-sl">Every leaf grows only once.</div>
-  <div class="footer-cn">每一片叶子，只长一次</div>
-  <div class="footer-links"><a href="/pick-your-leaf">Pick Your Leaf</a><a href="/journal">Journal</a><a href="#products">Shop</a><a href="/admin">Studio</a></div>
-  <div class="footer-copy">A sub-brand of 跳格 OutBox</div>
-</footer>
-
-<script>
-  import '../scripts/main.js';
-</script>
-</body>
-</html>
+</Layout>

@@ -1,5 +1,5 @@
 ---
-import '../../styles/global.css';
+import Layout from '../../layouts/Base.astro';
 import products from '../../data/products.json';
 
 export function getStaticPaths() {
@@ -7,40 +7,22 @@ export function getStaticPaths() {
 }
 
 const { id } = Astro.params;
-const product = products.find((p) => p.id === id);
+const product = products.find((p) => p.id === id)!;
+const codes: Record<string, string> = {
+  'compass-pouch': 'LB01 COMPASS',
+  'waic-pouch': 'LB02 DRIFT',
+};
 ---
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{product.nameCn} | LeaveBox</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet" />
-</head>
-<body>
-<header class="header on-light" id="header">
-  <div class="header-inner">
-    <a href="/" class="header-logo">LEAVE<em>BOX</em></a>
-    <nav class="header-nav">
-      <a href="/#products">Shop</a>
-      <a href="/pick-your-leaf">Pick Your Leaf</a>
-      <a href="/journal">Journal</a>
-    </nav>
-  </div>
-</header>
-<section class="page-hero">
+<Layout title={`${product.nameCn} | LeaveBox`} light>
+<section class="page">
   <div class="container">
-    <div class="section-label">{product.price}</div>
-    <h2>{product.name}</h2>
-    <p class="section-title-cn">{product.nameCn}</p>
-    <p class="shop-card-blurb" style="padding-left:0">{product.blurbCn}</p>
-    <a class="btn btn--primary" href="/pick-your-leaf">用一片叶子做这一件<span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-    <div class="gallery" style="margin-top:4rem">
+    <div class="kicker">{codes[product.id]} · {product.price}</div>
+    <h1>{product.name}</h1>
+    <p class="lede">{product.blurbCn} 照片是这一件，不是样品。叶脉不同，所以下一件不会长这样。</p>
+    <a class="btn" href="/pick-your-leaf">用一片叶子做这一件 ≥</a>
+    <div class="gallery">
       {product.images.map((src) => <img src={src} alt={product.nameCn} />)}
     </div>
   </div>
 </section>
-<footer class="footer"><div class="footer-logo">LEAVE<em>BOX</em></div></footer>
-<script>import '../../scripts/main.js';</script>
-</body>
-</html>
+</Layout>

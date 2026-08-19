@@ -1,47 +1,14 @@
 ---
-import '../styles/global.css';
+import Layout from '../layouts/Base.astro';
 import leaves from '../data/leaves.json';
 ---
 
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pick Your Leaf — 认领你的叶子 | LeaveBox</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Bebas+Neue&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet" />
-</head>
-<body>
-<div class="cursor" id="cursor"><span id="cursorText"></span></div>
-<header class="header" id="header">
-  <div class="header-inner">
-    <a href="/" class="header-logo">LEAVE<em>BOX</em></a>
-    <nav class="header-nav">
-      <a href="/#products">Shop</a>
-      <a href="/pick-your-leaf" class="nav-pyl">Pick Your Leaf</a>
-      <a href="/journal">Journal</a>
-      <a href="/#material">Material</a>
-    </nav>
-    <a href="/" class="btn btn--header">Home<span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-  </div>
-</header>
-
-<section class="hero pyl-hero" id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-ov"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-content" data-anim>
-    <div class="pyl-badge">LIVE ARCHIVE · 叶子档案已开放</div>
-    <h1 class="hero-brand pyl-title">PICK YOUR <span>LEAF</span></h1>
-    <p class="hero-slogan">Every leaf grows only once. One of them is yours.</p>
-    <p class="hero-slogan-cn">每一片叶子，只长一次。选中它，它就成为你的。</p>
-  </div>
-</section>
-
-<section class="pyl-specimens" style="padding-top:8rem">
+<Layout title="Pick Your Leaf — 叶子档案 | LeaveBox" light>
+<section class="page">
   <div class="container">
-    <div class="section-label" style="text-align:center">LEAF ARCHIVE · 叶子档案</div>
-    <p class="pyl-specimens-note">点开一片叶子看叶脉。认领后我们会通过小红书私信联系你，把它做成你的物件。售出即下架。</p>
+    <div class="kicker">Live archive · 售出即下架</div>
+    <h1>Pick your leaf.</h1>
+    <p class="lede">每一片柚木叶单独编号、单独实拍。点开看叶脉，认领后通过小红书私信确认做成哪件物件。没有两片相同，也没有预留。</p>
     <div class="leaf-grid" id="leafGrid">
       {leaves.map((leaf) => (
         <button class:list={['leaf-card', leaf.status === 'claimed' && 'is-claimed']} type="button" data-leaf={leaf.id} disabled={leaf.status === 'claimed'}>
@@ -53,26 +20,38 @@ import leaves from '../data/leaves.json';
         </button>
       ))}
     </div>
-    <button class="leaf-surprise" id="surprise" type="button">RANDOM LEAF · 随机给我一片</button>
+    <button class="leaf-surprise" id="surprise" type="button">Random leaf · 随机给我一片</button>
   </div>
 </section>
 
-<section class="notes pyl-steps">
-  <div class="container" data-anim>
-    <div class="section-label" style="text-align:center">HOW IT WORKS</div>
-    <div class="notes-grid">
-      <div class="note-card"><div class="pyl-step-num">01</div><div class="note-title">Browse</div><div class="note-title-cn">翻档案</div><p class="note-text-cn">每一片叶子实拍编号。叶脉、枝痕、颜色都不一样。</p></div>
-      <div class="note-card"><div class="pyl-step-num">02</div><div class="note-title">Claim</div><div class="note-title-cn">认领</div><p class="note-text-cn">点中那片让你多看一眼的叶子。先到先得。</p></div>
-      <div class="note-card"><div class="pyl-step-num">03</div><div class="note-title">We make it yours</div><div class="note-title-cn">压制成你的物件</div><p class="note-text-cn">做成卡包或小包，带着这个编号出厂。全世界仅此一件。</p></div>
+<section class="process" style="padding-top:6rem">
+  <div class="container">
+    <div class="kicker" style="color:rgba(255,255,255,.4)">How it works</div>
+    <h2>Browse. Claim. We make it yours.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01 Browse</div>
+        <h3>翻档案</h3>
+        <p>叶脉、枝痕、颜色都不一样。你看到的照片就是那一片。</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02 Claim</div>
+        <h3>认领</h3>
+        <p>点中让你多看一眼的那片。先到先得，认领后从档案下架。</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03 Make</div>
+        <h3>做成物件</h3>
+        <p>卡包或小包，带着这个编号出厂。全世界仅此一件。</p>
+      </div>
+      <div class="step">
+        <div class="step-n">04 Message</div>
+        <h3>小红书</h3>
+        <p>搜索 LeaveBox RoamLab，私信编号。我们和你确认款式。</p>
+      </div>
     </div>
   </div>
 </section>
-
-<footer class="footer">
-  <div class="footer-logo">LEAVE<em>BOX</em></div>
-  <div class="footer-sl">Every leaf grows only once.</div>
-  <div class="footer-links"><a href="/">Home</a><a href="/journal">Journal</a><a href="/#products">Shop</a></div>
-</footer>
 
 <div class="leaf-modal" id="leafModal" hidden>
   <div class="leaf-modal-box">
@@ -82,25 +61,14 @@ import leaves from '../data/leaves.json';
       <div class="cn" id="mNote"></div>
       <p class="cn" id="mColor"></p>
       <div class="leaf-modal-actions">
-        <button class="btn btn--primary" id="claimBtn" type="button">认领这片叶子<span class="btn__icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+        <button class="btn" id="claimBtn" type="button">认领这片叶子 ≥</button>
       </div>
-      <p class="cn" id="claimHint" style="margin-top:1.6rem;color:var(--ink-50)">认领后请到小红书搜索 LeaveBox RoamLab 私信编号，我们会和你确认做成哪件物件。</p>
-      <button class="leaf-close" id="closeModal" type="button">CLOSE</button>
+      <p class="cn" id="claimHint" style="margin-top:1.6rem">认领后请到小红书搜索 LeaveBox RoamLab 私信编号。</p>
+      <button class="leaf-close" id="closeModal" type="button">Close</button>
     </div>
   </div>
 </div>
 
-<style>
-.pyl-badge{display:inline-block;font-family:var(--mono);font-size:1rem;letter-spacing:.35rem;color:var(--blue-l);border:1px solid rgba(78,193,226,.3);border-radius:10rem;padding:.7rem 1.8rem;margin-bottom:2.4rem;background:rgba(78,193,226,.06)}
-.pyl-title{letter-spacing:.14em}
-.pyl-specimens{background:var(--surface);padding:10rem 0}
-.pyl-specimens-note{font-family:var(--cn);font-size:1.4rem;font-weight:300;color:var(--ink-60);text-align:center;margin:1rem auto 5rem;max-width:48rem;line-height:2}
-.pyl-step-num{font-family:var(--mono);font-size:2.4rem;color:var(--blue);opacity:.25;margin-bottom:1.2rem}
-</style>
-
-<script>
-  import '../scripts/main.js';
-</script>
 <script define:vars={{ leaves }}>
   const grid = document.getElementById('leafGrid');
   const modal = document.getElementById('leafModal');
@@ -141,8 +109,7 @@ import leaves from '../data/leaves.json';
     localStorage.setItem('lb-claimed', JSON.stringify([...claimed]));
     const card = grid.querySelector('[data-leaf="' + current.id + '"]');
     if (card) { card.classList.add('is-claimed'); card.disabled = true; }
-    claimBtn.textContent = '已记下 ' + current.id + ' · 去小红书私信我们';
+    claimBtn.textContent = '已记下 ' + current.id + ' · 去小红书私信';
   });
 </script>
-</body>
-</html>
+</Layout>

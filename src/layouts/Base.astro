@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  light?: boolean;
+}
+const { title, light = false } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class={`header${light ? ' on-light' : ''}`} id="header">
+    <div class="header-inner">
+      <a href="/" class="header-logo">LEAVEBOX</a>
+      <nav class="header-nav" id="nav">
+        <a href="/#products">Shop</a>
+        <a href="/pick-your-leaf">Archive</a>
+        <a href="/journal">Notes</a>
+        <a href="/#material">Material</a>
+      </nav>
+      <div class="header-end">
+        <a class="nav-cta" href="/pick-your-leaf">Pick a leaf <span>≥</span></a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu">Menu</button>
+      </div>
+    </div>
+  </header>
+  <slot />
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">LEAVEBOX</div>
+        <p class="footer-line">Every leaf grows only once.</p>
+        <p class="footer-cn">每一片叶子，只长一次</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-kicker">Navigate</div>
+        <a href="/#products">Shop</a>
+        <a href="/pick-your-leaf">Leaf archive</a>
+        <a href="/journal">Field notes</a>
+        <a href="/admin">Studio</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-kicker">Facts</div>
+        <p>Fallen teak leaf. Not cut from the tree.</p>
+        <p>Pressed into leather. 100% waterproof.</p>
+        <p>Every vein, one of one.</p>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>A sub-brand of 跳格 OutBox</span>
+      <span>Latitude 17°N · Thailand</span>
+    </div>
+  </footer>
+  <script>
+    import '../scripts/main.js';
+  </script>
+</body>
+</html>

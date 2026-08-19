@@ -1,46 +1,24 @@
 ---
-import '../../styles/global.css';
+import Layout from '../../layouts/Base.astro';
 import journal from '../../data/journal.json';
 ---
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Journal | LeaveBox</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet" />
-</head>
-<body>
-<header class="header on-light" id="header">
-  <div class="header-inner">
-    <a href="/" class="header-logo">LEAVE<em>BOX</em></a>
-    <nav class="header-nav">
-      <a href="/#products">Shop</a>
-      <a href="/pick-your-leaf">Pick Your Leaf</a>
-      <a href="/journal">Journal</a>
-    </nav>
-  </div>
-</header>
-<section class="page-hero">
+<Layout title="Field notes | LeaveBox" light>
+<section class="page">
   <div class="container">
-    <div class="section-label">JOURNAL · 叙事入口</div>
-    <h2>Stories</h2>
-    <p class="section-title-cn">材料、叶子、创造者。后台可以继续往这里加。</p>
-    <div class="journal-grid">
-      {journal.map((j) => (
-        <a class="journal-card" href={`/journal/${j.slug}`}>
-          <div class="journal-card-img"><img src={j.cover} alt={j.title} /></div>
-          <div class="journal-card-body">
-            <div class="journal-card-date">{j.date} · {j.titleEn}</div>
-            <h3>{j.title}</h3>
-            <p>{j.excerpt}</p>
-          </div>
-        </a>
-      ))}
-    </div>
+    <div class="kicker">Field notes · 工厂日志</div>
+    <h1>Notes.</h1>
+    <p class="lede">不写氛围文学。只记材料怎么来、叶子怎么被认领、物件怎么被用。</p>
+    {journal.map((j) => (
+      <a class="note-row" href={`/journal/${j.slug}`}>
+        <img src={j.cover} alt="" />
+        <div>
+          <div class="note-date">{j.date} · {j.titleEn}</div>
+          <h3>{j.title}</h3>
+          <p>{j.excerpt}</p>
+        </div>
+        <div class="kicker" style="margin:0">Read ≥</div>
+      </a>
+    ))}
   </div>
 </section>
-<footer class="footer"><div class="footer-logo">LEAVE<em>BOX</em></div></footer>
-<script>import '../../scripts/main.js';</script>
-</body>
-</html>
+</Layout>

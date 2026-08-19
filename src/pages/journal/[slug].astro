@@ -1,5 +1,5 @@
 ---
-import '../../styles/global.css';
+import Layout from '../../layouts/Base.astro';
 import journal from '../../data/journal.json';
 
 export function getStaticPaths() {
@@ -10,34 +10,12 @@ const { slug } = Astro.params;
 const entry = journal.find((j) => j.slug === slug)!;
 const paras = entry.body.split('\n\n');
 ---
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{entry.title} | LeaveBox</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet" />
-</head>
-<body>
-<header class="header on-light" id="header">
-  <div class="header-inner">
-    <a href="/" class="header-logo">LEAVE<em>BOX</em></a>
-    <nav class="header-nav">
-      <a href="/journal">Journal</a>
-      <a href="/pick-your-leaf">Pick Your Leaf</a>
-    </nav>
-  </div>
-</header>
-<div class="container" style="padding-top:12rem">
-  <img src={entry.cover} alt="" style="width:100%;max-height:52rem;object-fit:cover;border-radius:1.6rem" />
-</div>
+<Layout title={`${entry.title} | LeaveBox`} light>
+<img class="cover-full" src={entry.cover} alt="" />
 <article class="article">
-  <div class="section-label">{entry.date} · {entry.titleEn}</div>
-  <h2>{entry.title}</h2>
+  <div class="kicker">{entry.date} · {entry.titleEn}</div>
+  <h1 style="font-size:clamp(3.6rem,6vw,6.4rem);text-transform:none;font-family:var(--cn);letter-spacing:0;line-height:1.15">{entry.title}</h1>
   {paras.map((p) => <p>{p}</p>)}
-  <p><a href="/journal">← 全部叙事</a></p>
+  <p><a href="/journal">≤ 全部笔记</a></p>
 </article>
-<footer class="footer"><div class="footer-logo">LEAVE<em>BOX</em></div></footer>
-<script>import '../../scripts/main.js';</script>
-</body>
-</html>
+</Layout>
